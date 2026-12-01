@@ -1074,7 +1074,7 @@
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261201-2 · 32adef1</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261201-3</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -2699,7 +2699,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'Drag to look around the studio \u00B7 let go and it eases back to center \u00B7 build 20261201-2 \u00B7 32adef1 \u00B7 ';
+    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-3 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
@@ -2728,13 +2728,30 @@ window.initStudio = function(){
      the dolly floor (r never below 97% of radiusBase — never
      past Lil LuMar) and the position clamp (never leave the
      room).
-     PHASE 2 (later, only after Luther confirms this phase is
-     right): the auto tour comes back. It is NOT in this build. */
+     PHASE 2 (Dec 1, 2026 — Luther asked for it: "put a auto
+     rotate on the website and make it look like b roll but in
+     the rhythm of the music"): the camera drifts in a slow
+     ±20° b-roll arc while a track plays, pulsing gently with
+     the beat, and only then. Drag still wins, release still
+     eases home, and the orbit only resumes once home. */
   var HERO_AZ = 0, HERO_POL = 1.47;
   var DRAG_AZ = 0.35; /* drag clamp — wider look-around (Luther, Nov 20: "real tight to move"); headless sweeps show the logo stays in frame with margin and Lil LuMar stays visible at ±0.35 */
   var target = new THREE.Vector3(0, 1.78, 0.105);
   var az = HERO_AZ, pol = HERO_POL, radiusBase = 5.8;
   var azT = az, polT = pol;
+  /* AUTO-ROTATE (Luther, Dec 1, 2026): slow b-roll orbit while a
+     track plays. ORBIT_AMP 0.35 rad ≈ 20° — inside the drag
+     clamp, so the logo stays in frame. ORBIT_PERIOD 12s — the
+     same arc as the Nov 23 logo-orbit b-roll (+22° → centre →
+     −22° → centre). camPulse is the beat push-in: the dolly
+     breathes in up to 3% on the same dip signal the head nod
+     and woofers use, so the camera moves in the rhythm of
+     whatever is playing. Both are eased, both freeze the
+     moment the music stops, a drag starts, or reduced motion
+     is on — and the orbit never writes azT while a return is
+     running, so the safety nets below still own every return. */
+  var ORBIT_AMP = 0.35, ORBIT_PERIOD = 12;
+  var orbitT0 = 0, orbitWasOn = false, camPulse = 0;
   /* Frame-rate independent damping: 1 - exp(-lambda * dt) gives
      the same ease-out at 30, 60 or 120Hz. */
   function camDamp(cur, tgt, lambda, dt){
@@ -2750,7 +2767,7 @@ window.initStudio = function(){
      the independent return watchdog calls it directly when it
      forces the camera home outside the loop. */
   function placeCameraHome(){
-    var r = radiusBase;
+    var r = radiusBase * (1 + camPulse); /* auto-rotate beat push-in: at most -3%, floor below still holds */
     /* HARD FLOOR — the camera NEVER goes past Lil LuMar (Luther,
        Nov 19, 1:43 PM). No mechanism may bring the dolly closer
        than 97% of radiusBase. With a fixed dolly this is a
@@ -3024,14 +3041,39 @@ window.initStudio = function(){
     var playing = document.body.classList.contains('beat-playing');
     /* FIXED HERO (Luther, Nov 19, 4:11 PM — rebuild from scratch):
        the camera sits at home — az 0, pol 1.47, radiusBase —
-       and NEVER moves on its own. No tour, no cuts, no drift,
-       no breathe, no push-in, no sway, no scroll dolly. The
-       only motion is the user's own drag (azT/polT, clamped
-       ±0.25), and on release the camera eases back to center
-       over ~1s. While returning, azT/polT glide home on a
+       and never moves on its own — except the Dec 1 auto-rotate:
+       while a track plays it drifts in a slow ±20° b-roll arc
+       with a gentle beat push-in (see the orbit block below).
+       The only other motion is the user's own drag (azT/polT,
+       clamped ±0.25), and on release the camera eases back to
+       center over ~1s. While returning, azT/polT glide home on a
        frame-rate independent damp; az/pol chase them directly,
        so the hand still feels immediate and the return reads
        as one smooth glide, not a snap. */
+    /* AUTO-ROTATE (Luther, Dec 1, 2026 — b-roll orbit on the
+       beat): while a track plays, azT follows a slow ±20° sine
+       arc (12s, the logo-orbit b-roll arc) and the dolly
+       breathes in on the beat. The orbit latches on only when
+       the camera is already home with no return running, and
+       the arc restarts from centre each time it engages, so it
+       can never yank the camera. Drag pauses it, pausing the
+       music or reduced motion turns it off — and in both cases
+       the safety nets below bring the camera home exactly as
+       before, because they are gated on the orbit being off. */
+    var orbitWant = playing && !REDUCED && !dragging && !returning;
+    if(orbitWant && !orbitWasOn
+      && Math.abs(azT - HERO_AZ) < 0.02 && Math.abs(polT - HERO_POL) < 0.02){
+      orbitT0 = t; orbitWasOn = true;
+    } else if(!orbitWant){
+      orbitWasOn = false;
+    }
+    var orbitOn = orbitWasOn;
+    var pulseTarget = 0;
+    if(orbitOn){
+      azT = ORBIT_AMP * Math.sin((t - orbitT0) * Math.PI * 2 / ORBIT_PERIOD);
+      pulseTarget = -0.03 * (0.5 - 0.5 * Math.cos(bobPhase)) * Math.max(0, Math.min(1, bobLvl));
+    }
+    camPulse += (pulseTarget - camPulse) * Math.min(1, dt * 5);
     /* SAFETY NET (Nov 19, 4:23 PM — "Now it's really stuck"):
        the return used to trigger ONLY on pointerup, so if that
        one event was missed the camera parked at the dragged
@@ -3041,7 +3083,7 @@ window.initStudio = function(){
        but the pointer has not moved for 2s, the drag is dead —
        force it off and bring the camera home. Either way the
        camera comes home, even if pointerup never landed. */
-    if(azT !== HERO_AZ || polT !== HERO_POL){
+    if(!orbitOn && (azT !== HERO_AZ || polT !== HERO_POL)){
       if(!dragging) returning = true;
       else if(performance.now() - lastMove > 2000){ dragging = false; returning = true; }
     }
@@ -3051,7 +3093,7 @@ window.initStudio = function(){
        instead of gliding. The damp glide above normally brings it
        home first, but the snap makes "still left after 3s"
        impossible. */
-    if((azT !== HERO_AZ || polT !== HERO_POL) && !dragging && performance.now() - lastMove > 3000){
+    if(!orbitOn && (azT !== HERO_AZ || polT !== HERO_POL) && !dragging && performance.now() - lastMove > 3000){
       snapHome();
     }
     if(returning){
