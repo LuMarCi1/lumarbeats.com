@@ -312,6 +312,14 @@
   .song-stage .st-sub{position:relative;font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-top:6px}
   .song .yt-link{font-size:.82rem;color:var(--muted);text-decoration:none;font-weight:600}
   .song .yt-link:hover{color:var(--green)}
+  .song .stream-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.82rem}
+  .song .stream-link{color:var(--muted);text-decoration:none;font-weight:600}
+  .song .stream-link:hover{color:var(--green)}
+  .song .stream-sep{color:var(--muted)}
+  .song .short-btn{background:none;border:1px solid rgba(120,220,150,.35);color:#eef5ee;border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+  .song .short-btn:hover{border-color:var(--green);color:var(--green)}
+  .song .short-slot{margin-top:4px}
+  .song .short-slot iframe{width:min(270px,100%);aspect-ratio:9/16;max-height:480px;border:0;border-radius:12px;display:block}
   .song .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
   .song h3{margin:0;font-size:1.08rem}
   .song .mt{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.78rem}
@@ -716,7 +724,7 @@
   <!-- ============ 05 · THE MUSIC ============ -->
   <section class="chapter" id="music">
     <div class="ch-head"><span class="ch-num">05</span><div><h2>The Music</h2></div></div>
-    <p class="ch-sub">Songs, not instrumentals. These six are finished records from the catalog — they are not beats, they are not for lease, and they carry no price. Press play on any song and hear the whole thing right here on this page, start to finish — the full audio lives on this site and plays through the player below. Nothing sends you anywhere else to listen.</p>
+    <p class="ch-sub">Songs, not instrumentals. These six are finished records from the catalog — they are not beats, they are not for lease, and they carry no price. Press play on any song and hear the whole thing right here on this page, start to finish — the full audio lives on this site and plays through the player below. The Short plays right here on the card too — and Apple Music and Spotify links sit under each song if that is where you listen.</p>
 
     <div class="song-grid" aria-label="Songs — full videos, listen only">
       <article class="song">
@@ -725,7 +733,7 @@
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
           <h3>What He Wants</h3>
           <span class="mt">120 BPM · A major · Smooth &amp; soulful</span>
-          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="8" aria-label="Play the full song What He Wants right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:43</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=-PgBNWhhM6o" target="_blank" rel="noopener">Video on YouTube ↗</a>
+          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="8" aria-label="Play the full song What He Wants right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:43</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=-PgBNWhhM6o" target="_blank" rel="noopener">Video on YouTube ↗</a><div class="stream-row"><button type="button" class="short-btn" data-short="-PgBNWhhM6o">▶ Play the Short here</button><span class="stream-sep">·</span><a class="stream-link" href="https://music.apple.com/us/album/what-he-wants/1892029655?i=1892029669&uo=4" target="_blank" rel="noopener">Apple Music ↗</a></div><div class="short-slot" hidden></div>
         </div>
       </article>
       <article class="song">
@@ -734,7 +742,7 @@
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
           <h3>Never Again</h3>
           <span class="mt">68 BPM · E minor · Dark &amp; heavy</span>
-          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="9" aria-label="Play the full song Never Again right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:44</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=p2JOsggfWxM" target="_blank" rel="noopener">Video on YouTube ↗</a>
+          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="9" aria-label="Play the full song Never Again right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:44</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=p2JOsggfWxM" target="_blank" rel="noopener">Video on YouTube ↗</a><div class="stream-row"><button type="button" class="short-btn" data-short="p2JOsggfWxM">▶ Play the Short here</button><span class="stream-sep">·</span><a class="stream-link" href="https://music.apple.com/us/album/never-again/1892029655?i=1892029663&uo=4" target="_blank" rel="noopener">Apple Music ↗</a></div><div class="short-slot" hidden></div>
         </div>
       </article>
       <article class="song">
@@ -743,7 +751,7 @@
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
           <h3>Boss Beat</h3>
           <span class="mt">126 BPM · E minor · Dark &amp; heavy</span>
-          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="10" aria-label="Play the full song Boss Beat right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 3:08</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=--da_QYdwvU" target="_blank" rel="noopener">Video on YouTube ↗</a>
+          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="10" aria-label="Play the full song Boss Beat right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 3:08</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=--da_QYdwvU" target="_blank" rel="noopener">Video on YouTube ↗</a><div class="stream-row"><button type="button" class="short-btn" data-short="--da_QYdwvU">▶ Play the Short here</button><span class="stream-sep">·</span><a class="stream-link" href="https://music.apple.com/us/album/boss-beat/1892029655?i=1892029667&uo=4" target="_blank" rel="noopener">Apple Music ↗</a></div><div class="short-slot" hidden></div>
         </div>
       </article>
       <article class="song">
@@ -752,7 +760,7 @@
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
           <h3>Top Tier</h3>
           <span class="mt">112 BPM · E major · Bright &amp; bouncy</span>
-          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="11" aria-label="Play the full song Top Tier right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:22</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=RGmoD4aKuEg" target="_blank" rel="noopener">Video on YouTube ↗</a>
+          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="11" aria-label="Play the full song Top Tier right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:22</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=RGmoD4aKuEg" target="_blank" rel="noopener">Video on YouTube ↗</a><div class="stream-row"><button type="button" class="short-btn" data-short="RGmoD4aKuEg">▶ Play the Short here</button><span class="stream-sep">·</span><a class="stream-link" href="https://music.apple.com/us/album/top-tier/1892029655?i=1892029670&uo=4" target="_blank" rel="noopener">Apple Music ↗</a></div><div class="short-slot" hidden></div>
         </div>
       </article>
       <article class="song">
@@ -761,7 +769,7 @@
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
           <h3>High Energy</h3>
           <span class="mt">92 BPM · A minor · Bright &amp; bouncy</span>
-          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="12" aria-label="Play the full song High Energy right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:14</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=emmKJB4BnGU" target="_blank" rel="noopener">Video on YouTube ↗</a>
+          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="12" aria-label="Play the full song High Energy right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:14</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=emmKJB4BnGU" target="_blank" rel="noopener">Video on YouTube ↗</a><div class="stream-row"><a class="stream-link" href="https://open.spotify.com/track/3DFHRlJEggx1yqNnNpYhQm" target="_blank" rel="noopener">Spotify ↗</a><span class="stream-sep">·</span><a class="stream-link" href="https://music.apple.com/us/album/high-energy/1892029655?i=1892029658&uo=4" target="_blank" rel="noopener">Apple Music ↗</a></div>
         </div>
       </article>
       <article class="song">
@@ -770,7 +778,7 @@
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
           <h3>No Free Wins</h3>
           <span class="mt">112 BPM · D major · Dark &amp; heavy</span>
-          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="13" aria-label="Play the full song No Free Wins right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:07</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=AGtHTXWm14o" target="_blank" rel="noopener">Video on YouTube ↗</a>
+          <div class="playrow" data-player><button type="button" class="playbtn" data-pidx="13" aria-label="Play the full song No Free Wins right here on this page">▶</button><div class="trackmeta"><div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div><div class="progress" data-progress><i></i></div><div class="t"><span data-time>0:00</span> · full song · 2:07</div></div></div><a class="yt-link" href="https://www.youtube.com/watch?v=AGtHTXWm14o" target="_blank" rel="noopener">Video on YouTube ↗</a><div class="stream-row"><a class="stream-link" href="https://open.spotify.com/track/5OAmBuGnJHXRjliizZpxjh" target="_blank" rel="noopener">Spotify ↗</a><span class="stream-sep">·</span><a class="stream-link" href="https://music.apple.com/us/album/no-free-wins/1892029655?i=1892029656&uo=4" target="_blank" rel="noopener">Apple Music ↗</a></div>
         </div>
       </article>
     </div>
@@ -1075,7 +1083,7 @@
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261201-5 · 9aa8943</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261201-6</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -1831,6 +1839,26 @@ document.addEventListener('click', function(e){
   var pi = +b.getAttribute('data-pidx');
   if(pi === trackIdx && loaded) togglePlay();
   else { if(shuffleOn){ playHistory.push(trackIdx); if(playHistory.length > 50) playHistory.shift(); } loadTrack(pi, true); }
+});
+/* ---- Shorts play right here on the card (Dec 1): the iframe is
+   only built when tapped, so the page stays light until then.
+   The site player pauses first, so the Short never talks over
+   the song that was playing. */
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.short-btn') : null;
+  if(!b) return;
+  var card = b.closest('.song'); if(!card) return;
+  var slot = card.querySelector('.short-slot'); if(!slot) return;
+  if(slot.querySelector('iframe')) return;
+  try{ if(loaded && audio && !audio.paused) audio.pause(); }catch(err){}
+  var fr = document.createElement('iframe');
+  fr.src = 'https://www.youtube.com/embed/' + b.getAttribute('data-short') + '?autoplay=1&rel=0';
+  fr.title = 'YouTube Short';
+  fr.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  fr.allowFullscreen = true;
+  slot.appendChild(fr);
+  slot.hidden = false;
+  b.style.display = 'none';
 });
 barPlayBtn.addEventListener('click', togglePlay);
 /* ---- shuffle: random next, history-backed previous ----
@@ -2753,7 +2781,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-5 · 9aa8943 \u00B7 ';
+    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-6 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
