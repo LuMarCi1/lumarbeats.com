@@ -182,7 +182,7 @@
   .drop-marker .dm-name{font-family:"Archivo Black",sans-serif;font-size:1rem;letter-spacing:.18em;color:#eaffef;text-transform:uppercase}
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
   
-  .drop-copy{position:relative;z-index:3;margin-top:auto;pointer-events:none;width:min(560px,100%)}
+  .drop-copy{position:relative;z-index:3;margin:0 auto;padding:20px 18px 34px;pointer-events:none;width:min(560px,100%);text-align:center}
   .drop-copy .btn{pointer-events:auto}
   .drop-copy p{margin:0 auto 16px;max-width:100%;color:#cfe6d2;font-size:1.05rem;line-height:1.55;text-shadow:0 1px 12px rgba(0,0,0,.8)}
   .drop-logo{position:absolute;top:24px;left:50%;transform:translateX(-50%);z-index:4;width:min(220px,52vw);height:auto;pointer-events:none;filter:drop-shadow(0 10px 34px rgba(0,0,0,.55))}
@@ -517,14 +517,14 @@
     <div class="drop-shade" aria-hidden="true"></div>
     <img class="drop-fallback" id="dropFallback" src="assets/hero-still.jpg" alt="LuMar's studio — the big wooden LuMAR BEATS sign over three monitors, Maschine and keys under purple and blue light" />
     <img class="drop-logo" src="assets/lumar-logo-hero.png" alt="LuMar Beats — green graffiti logo" width="420" height="420" />
-    <div class="drop-copy">
-      <p>Hip-hop &amp; R&amp;B instrumentals from Beaufort to the world — made right here in this room, on a Maschine MK3 and a MIDI keyboard. Nothing else. Scroll the journey — find your beat, license it direct, and hear every era of the sound.</p>
-      <div class="drop-cta">
-        <a class="btn btn-green" href="#find">Find your beat</a>
-        <a class="btn btn-ghost" href="#store">Shop beats — from $10</a>
-      </div>
-      <div class="scroll-cue"><span class="cue-drag">Drag to look around the studio &middot; </span>scroll — the journey starts</div>
+  </div>
+  <div class="drop-copy">
+    <p>Hip-hop &amp; R&amp;B instrumentals from Beaufort to the world — made right here in this room, on a Maschine MK3 and a MIDI keyboard. Nothing else. Scroll the journey — find your beat, license it direct, and hear every era of the sound.</p>
+    <div class="drop-cta">
+      <a class="btn btn-green" href="#find">Find your beat</a>
+      <a class="btn btn-ghost" href="#store">Shop beats — from $10</a>
     </div>
+    <div class="scroll-cue"><span class="cue-drag">Drag to look around the studio &middot; </span>scroll — the journey starts</div>
   </div>
 </section>
 
@@ -1075,7 +1075,7 @@
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261201-4 · 0407030</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261201-5</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -2352,9 +2352,10 @@ window.initStudio = function(){
      Nov 22: 1.5x down to 1.25x. A Retina Mac at dpr 2 x 1.5x was a
      2160x1062 backing store + MSAA on a 2014 GPU, on top of the
      shadow cost that was already making frames take seconds.
-     1.25x stays crisp while keeping weak GPUs (and software
-     renderers) comfortable */
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.__studioSoftGL ? 1 : 1.25));
+     Dec 1: back to 1.5x — Luther asked for a sharper render, and
+     the adaptive step-down in the loop still drops the ratio on
+     its own if a weak GPU cannot hold it. */
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.__studioSoftGL ? 1 : 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.76;
   renderer.setClearColor(0x04060c, 1);
@@ -2507,6 +2508,18 @@ window.initStudio = function(){
       if(nm === 'LL_ShirtBack' && !shirtBack) shirtBack = o;
       if(!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
+      /* ---- sharper textures at a grazing angle (Dec 1): the
+         desk, walls and screens are seen at a shallow angle from
+         the banner camera, and with anisotropy 1 they blur out.
+         Push every texture to the GPU max (capped at 8) so the
+         detail holds at the angles the room is actually viewed. */
+      var maxAniso = 8;
+      try{ maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
+      var mats = Array.isArray(o.material) ? o.material : [o.material];
+      for(var ami = 0; ami < mats.length; ami++){
+        var mm = mats[ami]; if(!mm) continue;
+        for(var mk in mm){ if(mm[mk] && mm[mk].isTexture){ mm[mk].anisotropy = maxAniso; mm[mk].needsUpdate = true; } }
+      }
       /* ---- the walls stay DARK, playing or not ----
          Luther's standing rule: studio walls black / dark, no
          white — the model's Plaster texture is a pale blue-grey
@@ -2740,7 +2753,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-4 · 0407030 \u00B7 ';
+    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-5 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
@@ -2781,7 +2794,7 @@ window.initStudio = function(){
   var az = HERO_AZ, pol = HERO_POL, radiusBase = 5.8;
   var azT = az, polT = pol;
   /* AUTO-ROTATE (Luther, Dec 1, 2026): slow b-roll orbit while a
-     track plays. ORBIT_AMP 0.35 rad ≈ 20° — inside the drag
+     track plays. ORBIT_AMP 0.5 rad ≈ 29° — inside the drag
      clamp, so the logo stays in frame. ORBIT_PERIOD 12s — the
      same arc as the Nov 23 logo-orbit b-roll (+22° → centre →
      −22° → centre). camPulse is the beat push-in: the dolly
@@ -2791,7 +2804,7 @@ window.initStudio = function(){
      moment the music stops, a drag starts, or reduced motion
      is on — and the orbit never writes azT while a return is
      running, so the safety nets below still own every return. */
-  var ORBIT_AMP = 0.35, ORBIT_PERIOD = 12;
+  var ORBIT_AMP = 0.5, ORBIT_PERIOD = 16;
   var orbitT0 = 0, orbitWasOn = false, camPulse = 0;
   /* Frame-rate independent damping: 1 - exp(-lambda * dt) gives
      the same ease-out at 30, 60 or 120Hz. */
@@ -2972,7 +2985,7 @@ window.initStudio = function(){
        NEVER PAST LIL LUMAR (Luther, Nov 19, 1:43 PM): the dolly
        is pulled back at every aspect and the lens widened a
        touch, so the camera never reads as zoomed in. */
-    if(camera.aspect > 2){ camera.fov = 44; radiusBase = 5.8; } /* banner: wide strip, tighter lens so the room fills it */
+    if(camera.aspect > 2){ camera.fov = 38; radiusBase = 5.3; } /* banner: Dec 1 (Luther) zoom in more — tighter lens, closer dolly; the 97% dolly floor still holds */
     else if(camera.aspect < 0.8){ camera.fov = 72; radiusBase = 7.0; }
     else if(camera.aspect < 1.25){ camera.fov = 64; radiusBase = 6.6; }
     else { camera.fov = 58; radiusBase = 5.8; }
@@ -3083,17 +3096,17 @@ window.initStudio = function(){
     /* FIXED HERO (Luther, Nov 19, 4:11 PM — rebuild from scratch):
        the camera sits at home — az 0, pol 1.47, radiusBase —
        and never moves on its own — except the Dec 1 auto-rotate:
-       while a track plays it drifts in a slow ±20° b-roll arc
+       while a track plays it drifts in a slow ±29° b-roll arc
        with a gentle beat push-in (see the orbit block below).
        The only other motion is the user's own drag (azT/polT,
        clamped ±0.25), and on release the camera eases back to
-       center over ~1s. While returning, azT/polT glide home on a
+       center over ~2s. While returning, azT/polT glide home on a
        frame-rate independent damp; az/pol chase them directly,
        so the hand still feels immediate and the return reads
        as one smooth glide, not a snap. */
     /* AUTO-ROTATE (Luther, Dec 1, 2026 — b-roll orbit on the
        beat): while a track plays, azT follows a slow ±20° sine
-       arc (12s, the logo-orbit b-roll arc) and the dolly
+       arc (16s, the logo-orbit b-roll arc) and the dolly
        breathes in on the beat. The orbit latches on only when
        the camera is already home with no return running, and
        the arc restarts from centre each time it engages, so it
@@ -3138,8 +3151,8 @@ window.initStudio = function(){
       snapHome();
     }
     if(returning){
-      azT = camDamp(azT, HERO_AZ, 8.0, dt);
-      polT = camDamp(polT, HERO_POL, 8.0, dt);
+      azT = camDamp(azT, HERO_AZ, 4.5, dt);
+      polT = camDamp(polT, HERO_POL, 4.5, dt);
       if(Math.abs(azT - HERO_AZ) < 0.001 && Math.abs(polT - HERO_POL) < 0.001){
         azT = HERO_AZ; polT = HERO_POL; returning = false;
       }
