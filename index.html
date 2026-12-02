@@ -1083,7 +1083,7 @@
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261201-6 · a7fce00</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261201-7</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -2781,7 +2781,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-6 · a7fce00 \u00B7 ';
+    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-7 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
@@ -2822,7 +2822,7 @@ window.initStudio = function(){
   var az = HERO_AZ, pol = HERO_POL, radiusBase = 5.8;
   var azT = az, polT = pol;
   /* AUTO-ROTATE (Luther, Dec 1, 2026): slow b-roll orbit while a
-     track plays. ORBIT_AMP 0.5 rad ≈ 29° — inside the drag
+     track plays. ORBIT_AMP 0.35 rad ≈ 20° — inside the drag
      clamp, so the logo stays in frame. ORBIT_PERIOD 12s — the
      same arc as the Nov 23 logo-orbit b-roll (+22° → centre →
      −22° → centre). camPulse is the beat push-in: the dolly
@@ -2832,7 +2832,7 @@ window.initStudio = function(){
      moment the music stops, a drag starts, or reduced motion
      is on — and the orbit never writes azT while a return is
      running, so the safety nets below still own every return. */
-  var ORBIT_AMP = 0.5, ORBIT_PERIOD = 16;
+  var ORBIT_AMP = 0.35, ORBIT_PERIOD = 16;
   var orbitT0 = 0, orbitWasOn = false, camPulse = 0;
   /* Frame-rate independent damping: 1 - exp(-lambda * dt) gives
      the same ease-out at 30, 60 or 120Hz. */
@@ -3124,7 +3124,7 @@ window.initStudio = function(){
     /* FIXED HERO (Luther, Nov 19, 4:11 PM — rebuild from scratch):
        the camera sits at home — az 0, pol 1.47, radiusBase —
        and never moves on its own — except the Dec 1 auto-rotate:
-       while a track plays it drifts in a slow ±29° b-roll arc
+       while a track plays it drifts in a slow ±20° b-roll arc
        with a gentle beat push-in (see the orbit block below).
        The only other motion is the user's own drag (azT/polT,
        clamped ±0.25), and on release the camera eases back to
