@@ -442,6 +442,7 @@
   .pbtn:hover{border-color:var(--green)}
   .pbtn-main{width:48px;height:48px;background:var(--green);color:var(--green-ink);border-color:var(--green);font-size:1.05rem}
   .pbtn-main:hover{background:var(--green-deep);color:#fff}
+  .pbtn.on{background:var(--green);color:var(--green-ink);border-color:var(--green)}
   .pbar-meta{flex:1 1 auto;min-width:0}
   .pbar-title{font-weight:700;font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:2px;opacity:.3}
@@ -1074,7 +1075,7 @@
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261201-3 · 871eb07</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261201-4</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -1085,6 +1086,7 @@
       <button type="button" class="pbtn" id="prevBtn" aria-label="Previous track">&#9664;&#9664;</button>
       <button type="button" class="pbtn pbtn-main" id="barPlayBtn" aria-label="Play or pause">&#9654;</button>
       <button type="button" class="pbtn" id="nextBtn" aria-label="Next track">&#9654;&#9654;</button>
+      <button type="button" class="pbtn" id="shuffleBtn" aria-label="Shuffle" aria-pressed="false">&#8646;</button>
     </div>
     <div class="pbar-meta">
       <div class="pbar-title"><span class="live-dot" aria-hidden="true"></span><span id="barTitle">You&rsquo;re Nothing Like No Other</span></div>
@@ -1320,6 +1322,9 @@ function srcFor(t){
   }catch(e){ return t.src; }
 }
 var trackIdx = 0, loaded = false;
+var shuffleOn = false;
+try{ shuffleOn = localStorage.getItem('lumar-shuffle') === '1'; }catch(e){}
+var playHistory = [];
 var autoplayPending = false;  /* v5: an autoplay attempt is in flight until the first 'playing' */
 var bar = document.getElementById('playerBar');
 var barPlayBtn = document.getElementById('barPlayBtn');
@@ -1783,8 +1788,8 @@ function updateMediaSession(){
       album: 'LuMar Beats',
       artwork: [{ src:'assets/media-artwork.png', sizes:'512x512', type:'image/png' }]
     });
-    navigator.mediaSession.setActionHandler('nexttrack', function(){ loadTrack(trackIdx + 1, true); });
-    navigator.mediaSession.setActionHandler('previoustrack', function(){ loadTrack(trackIdx - 1, true); });
+    navigator.mediaSession.setActionHandler('nexttrack', goNext);
+    navigator.mediaSession.setActionHandler('previoustrack', goPrev);
   }catch(e){}
 }
 /* Each track's tempo, for little LuMar's bob in the 3D studio:
@@ -1825,11 +1830,47 @@ document.addEventListener('click', function(e){
   tryRebuildGraph();
   var pi = +b.getAttribute('data-pidx');
   if(pi === trackIdx && loaded) togglePlay();
-  else loadTrack(pi, true);
+  else { if(shuffleOn){ playHistory.push(trackIdx); if(playHistory.length > 50) playHistory.shift(); } loadTrack(pi, true); }
 });
 barPlayBtn.addEventListener('click', togglePlay);
-document.getElementById('prevBtn').addEventListener('click', function(){ loadTrack(trackIdx - 1, true); });
-document.getElementById('nextBtn').addEventListener('click', function(){ loadTrack(trackIdx + 1, true); });
+/* ---- shuffle: random next, history-backed previous ----
+   Next picks a random track that is not the one playing, so
+   shuffle never repeats itself back-to-back. Previous walks
+   back through what actually played (the history stack); with
+   shuffle off it is plain sequential, exactly as before. The
+   toggle sticks in localStorage, so it stays how Luther left it. */
+function pickRandomIdx(){
+  if(TRACKS.length < 2) return trackIdx;
+  var n;
+  do { n = Math.floor(Math.random() * TRACKS.length); } while(n === trackIdx);
+  return n;
+}
+function goNext(){
+  if(shuffleOn){
+    playHistory.push(trackIdx);
+    if(playHistory.length > 50) playHistory.shift();
+    loadTrack(pickRandomIdx(), true);
+  } else {
+    loadTrack(trackIdx + 1, true);
+  }
+}
+function goPrev(){
+  if(shuffleOn && playHistory.length){
+    loadTrack(playHistory.pop(), true);
+  } else {
+    loadTrack(trackIdx - 1, true);
+  }
+}
+function setShuffle(on){
+  shuffleOn = !!on;
+  try{ localStorage.setItem('lumar-shuffle', shuffleOn ? '1' : '0'); }catch(e){}
+  var b = document.getElementById('shuffleBtn');
+  if(b){ b.classList.toggle('on', shuffleOn); b.setAttribute('aria-pressed', shuffleOn ? 'true' : 'false'); }
+}
+document.getElementById('prevBtn').addEventListener('click', goPrev);
+document.getElementById('nextBtn').addEventListener('click', goNext);
+document.getElementById('shuffleBtn').addEventListener('click', function(){ setShuffle(!shuffleOn); });
+setShuffle(shuffleOn);
 /* Every element listener is attached through bindAudio: if the
    stall watchdog ever swaps in a fresh direct element, the
    transport, the progress readouts and the auto-advance are
@@ -1860,12 +1901,12 @@ function bindAudio(el){
   });
   el.addEventListener('ended', function(){
     if(advancing) return;
-    if(trackIdx < TRACKS.length - 1) advance();
+    if(shuffleOn || trackIdx < TRACKS.length - 1) advance();
     else endOfQueue();
   });
   el.addEventListener('timeupdate', function(){
     var ed = effDur();
-    if(ed && trackIdx < TRACKS.length - 1 && audio.currentTime > 0 && audio.currentTime >= ed - 0.3){
+    if(ed && (shuffleOn || trackIdx < TRACKS.length - 1) && audio.currentTime > 0 && audio.currentTime >= ed - 0.3){
       advance();
       return;
     }
@@ -1901,7 +1942,7 @@ function advance(){
   if(advancing) return;
   advancing = true;
   setTimeout(function(){ advancing = false; }, 1500);
-  loadTrack(trackIdx + 1, true);
+  goNext();
 }
 function endOfQueue(){
   audio.pause(); audio.currentTime = 0;
@@ -2699,7 +2740,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-3 \u00B7 871eb07 \u00B7 ';
+    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-4 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
