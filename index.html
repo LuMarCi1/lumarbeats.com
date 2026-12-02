@@ -301,7 +301,7 @@
   /* ---------- the music: full-song video cards ---------- */
   .song-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .song-grid>*{min-width:0}
-  .song{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .song{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
   .song-stage{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;position:relative;overflow:hidden;background:#0d1526}
   .song-stage .st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
   .song-stage .st-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, rgba(4,6,12,.06) 42%, rgba(4,6,12,.62) 100%)}
@@ -320,6 +320,11 @@
   .song .short-btn:hover{border-color:var(--green);color:var(--green)}
   .song .short-slot{margin-top:4px}
   .song .short-slot iframe{width:min(270px,100%);aspect-ratio:9/16;max-height:480px;border:0;border-radius:12px;display:block}
+  .share-btn{position:absolute;top:10px;right:10px;z-index:6;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(4,6,12,.72);color:#eef5ee;font-size:1.15rem;line-height:1;cursor:pointer}
+  .share-btn:hover{border-color:var(--green);color:var(--green)}
+  .share-menu{position:absolute;top:50px;right:10px;z-index:7;min-width:196px;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  .share-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#eef5ee;font:inherit;font-size:.86rem;font-weight:600;padding:9px 10px;border-radius:8px;cursor:pointer}
+  .share-menu button:hover{background:rgba(120,220,150,.12);color:var(--green)}
   .song .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
   .song h3{margin:0;font-size:1.08rem}
   .song .mt{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.78rem}
@@ -728,6 +733,12 @@
 
     <div class="song-grid" aria-label="Songs — full videos, listen only">
       <article class="song">
+        <button type="button" class="share-btn" data-share="8" data-name="What He Wants" data-yt="https://www.youtube.com/watch?v=-PgBNWhhM6o" aria-label="Share options for What He Wants" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="share-menu" hidden>
+          <button type="button" data-act="copy">Copy song link</button>
+          <button type="button" data-act="share">Share…</button>
+          <button type="button" data-act="yt">Copy YouTube link</button>
+        </div>
         <div class="song-stage"><img class="st-img" src="assets/still-whathewants.jpg" alt="Video still for What He Wants — LuMar in the studio under green and orange light" loading="eager" decoding="async"><span class="st-scrim" aria-hidden="true"></span><span class="st-name">What He Wants</span><span class="st-sub">Full song · plays right here · 2:43</span></div>
         <div class="body">
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
@@ -737,6 +748,12 @@
         </div>
       </article>
       <article class="song">
+        <button type="button" class="share-btn" data-share="9" data-name="Never Again" data-yt="https://www.youtube.com/watch?v=p2JOsggfWxM" aria-label="Share options for Never Again" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="share-menu" hidden>
+          <button type="button" data-act="copy">Copy song link</button>
+          <button type="button" data-act="share">Share…</button>
+          <button type="button" data-act="yt">Copy YouTube link</button>
+        </div>
         <div class="song-stage"><img class="st-img" src="assets/still-neveragain.jpg" alt="Video still for Never Again" loading="eager" decoding="async"><span class="st-scrim" aria-hidden="true"></span><span class="st-name">Never Again</span><span class="st-sub">Full song · plays right here · 2:44</span></div>
         <div class="body">
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
@@ -746,6 +763,12 @@
         </div>
       </article>
       <article class="song">
+        <button type="button" class="share-btn" data-share="10" data-name="Boss Beat" data-yt="https://www.youtube.com/watch?v=--da_QYdwvU" aria-label="Share options for Boss Beat" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="share-menu" hidden>
+          <button type="button" data-act="copy">Copy song link</button>
+          <button type="button" data-act="share">Share…</button>
+          <button type="button" data-act="yt">Copy YouTube link</button>
+        </div>
         <div class="song-stage"><img class="st-img" src="assets/still-bossbeat.jpg" alt="Video still for Boss Beat — LuMar standing in a graffiti alley at golden hour" loading="eager" decoding="async"><span class="st-scrim" aria-hidden="true"></span><span class="st-name">Boss Beat</span><span class="st-sub">Full song · plays right here · 3:08</span></div>
         <div class="body">
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
@@ -755,6 +778,12 @@
         </div>
       </article>
       <article class="song">
+        <button type="button" class="share-btn" data-share="11" data-name="Top Tier" data-yt="https://www.youtube.com/watch?v=RGmoD4aKuEg" aria-label="Share options for Top Tier" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="share-menu" hidden>
+          <button type="button" data-act="copy">Copy song link</button>
+          <button type="button" data-act="share">Share…</button>
+          <button type="button" data-act="yt">Copy YouTube link</button>
+        </div>
         <div class="song-stage"><img class="st-img" src="assets/still-toptier.jpg" alt="Video still for Top Tier — LuMar Beats artwork in green and gold" loading="eager" decoding="async"><span class="st-scrim" aria-hidden="true"></span><span class="st-name">Top Tier</span><span class="st-sub">Full song · plays right here · 2:22</span></div>
         <div class="body">
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
@@ -764,6 +793,12 @@
         </div>
       </article>
       <article class="song">
+        <button type="button" class="share-btn" data-share="12" data-name="High Energy" data-yt="https://www.youtube.com/watch?v=emmKJB4BnGU" aria-label="Share options for High Energy" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="share-menu" hidden>
+          <button type="button" data-act="copy">Copy song link</button>
+          <button type="button" data-act="share">Share…</button>
+          <button type="button" data-act="yt">Copy YouTube link</button>
+        </div>
         <div class="song-stage"><img class="st-img" src="assets/still-highenergy.jpg" alt="Video still for High Energy — close-up of LuMar in the car at night" loading="eager" decoding="async"><span class="st-scrim" aria-hidden="true"></span><span class="st-name">High Energy</span><span class="st-sub">Full song · plays right here · 2:14</span></div>
         <div class="body">
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
@@ -773,6 +808,12 @@
         </div>
       </article>
       <article class="song">
+        <button type="button" class="share-btn" data-share="13" data-name="No Free Wins" data-yt="https://www.youtube.com/watch?v=AGtHTXWm14o" aria-label="Share options for No Free Wins" aria-haspopup="true" aria-expanded="false">⋮</button>
+        <div class="share-menu" hidden>
+          <button type="button" data-act="copy">Copy song link</button>
+          <button type="button" data-act="share">Share…</button>
+          <button type="button" data-act="yt">Copy YouTube link</button>
+        </div>
         <div class="song-stage"><img class="st-img" src="assets/still-nofreewins.jpg" alt="Video still for No Free Wins" loading="eager" decoding="async"><span class="st-scrim" aria-hidden="true"></span><span class="st-name">No Free Wins</span><span class="st-sub">Full song · plays right here · 2:07</span></div>
         <div class="body">
           <div class="tagrow"><span class="tag hot">Song</span><span class="tag">Full song</span><span class="tag">Listen only</span></div>
@@ -1083,7 +1124,7 @@
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261201-7 · fc5146e</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261201-8</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -1860,6 +1901,46 @@ document.addEventListener('click', function(e){
   slot.hidden = false;
   b.style.display = 'none';
 });
+/* ---- Share menu on the six songs (Dec 1): the three dots open
+   copy / share / YouTube-link options. A shared link is
+   lumarbeats.com/?song=<n> - opening it loads that song in the
+   player and jumps to The Music. */
+function songLink(pidx){ return location.origin + location.pathname + '?song=' + pidx; }
+function copyText(t, done){
+  function fallback(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); if(done) done(); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ if(done) done(); }, fallback); } else fallback();
+}
+function closeShareMenus(){ document.querySelectorAll('.share-menu').forEach(function(m){ m.hidden = true; }); document.querySelectorAll('.share-btn').forEach(function(b){ b.setAttribute('aria-expanded', 'false'); }); }
+document.addEventListener('click', function(e){
+  var sb = e.target.closest ? e.target.closest('.share-btn') : null;
+  if(sb){
+    var menu = sb.parentElement.querySelector('.share-menu');
+    var wasOpen = menu && !menu.hidden;
+    closeShareMenus();
+    if(menu && !wasOpen){ menu.hidden = false; sb.setAttribute('aria-expanded', 'true'); }
+    return;
+  }
+  var act = e.target.closest ? e.target.closest('.share-menu button') : null;
+  if(act){
+    var card = act.closest('.song'); var btn = card ? card.querySelector('.share-btn') : null;
+    if(btn){
+      var pidx = btn.getAttribute('data-share');
+      var nm = btn.getAttribute('data-name') || 'LuMar Beats';
+      var link = songLink(pidx);
+      var kind = act.getAttribute('data-act');
+      var orig = act.textContent;
+      if(kind === 'copy'){ copyText(link, function(){ act.textContent = 'Copied ✓'; setTimeout(function(){ act.textContent = orig; closeShareMenus(); }, 1500); }); }
+      else if(kind === 'share'){
+        if(navigator.share){ navigator.share({ title: nm + ' — LuMar Beats', text: nm + ' — LuMar Beats', url: link }).catch(function(){}); closeShareMenus(); }
+        else { copyText(link, function(){ act.textContent = 'Link copied ✓'; setTimeout(function(){ act.textContent = orig; closeShareMenus(); }, 1500); }); }
+      }
+      else if(kind === 'yt'){ copyText(btn.getAttribute('data-yt'), function(){ act.textContent = 'Copied ✓'; setTimeout(function(){ act.textContent = orig; closeShareMenus(); }, 1500); }); }
+    }
+    return;
+  }
+  if(!e.target.closest || !e.target.closest('.share-menu')) closeShareMenus();
+});
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeShareMenus(); });
 barPlayBtn.addEventListener('click', togglePlay);
 /* ---- shuffle: random next, history-backed previous ----
    Next picks a random track that is not the one playing, so
@@ -2009,7 +2090,14 @@ sizeViz(); drawIdleEQ();
 function tryAutoplay(){
   if(loaded || autoplayPending) return;
   autoplayPending = true;
-  loadTrack(0, true);
+  var si = -1;
+  try{
+    var q = new URLSearchParams(location.search);
+    var v = q.get('song');
+    if(v !== null){ si = parseInt(v, 10); if(isNaN(si) || si < 0 || si >= TRACKS.length) si = -1; }
+  }catch(e){}
+  loadTrack(si >= 0 ? si : 0, true);
+  if(si >= 0){ var m = document.getElementById('music'); if(m) m.scrollIntoView(); }
 }
 tryAutoplay();
 
@@ -2781,7 +2869,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-7 · fc5146e \u00B7 ';
+    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261201-8 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
