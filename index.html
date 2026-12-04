@@ -63,15 +63,15 @@
   body.beat-playing .sync,
   body.beat-playing .beat-list{
     border-color:hsl(var(--eq-hue) 92% 62% / calc(.3 + var(--eq-bass) * .7));
-    box-shadow:0 0 calc(10px + var(--eq-bass) * 60px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-bass) * .7)),
-               inset 0 0 calc(var(--eq-bass) * 60px) hsl(var(--eq-hue) 95% 50% / calc(var(--eq-bass) * .32));
+    box-shadow:0 0 calc(10px + var(--eq-bass) * 90px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-bass) * .9)),
+               inset 0 0 calc(var(--eq-bass) * 90px) hsl(var(--eq-hue) 95% 50% / calc(var(--eq-bass) * .45));
   }
   body.beat-playing .song,
   body.beat-playing .release,
   body.beat-playing .merch{
     background:linear-gradient(160deg,
-      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .4)),
-      hsl(calc(var(--eq-hue) + 60) 88% 55% / calc(var(--eq-bass) * .32)) 55%,
+      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .55)),
+      hsl(calc(var(--eq-hue) + 60) 88% 55% / calc(var(--eq-bass) * .45)) 55%,
       transparent 85%), var(--panel);
   }
   body.beat-playing .cfg-panel,
@@ -79,14 +79,14 @@
   body.beat-playing .album-panel,
   body.beat-playing .sync{
     background:linear-gradient(150deg,
-      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .22)),
+      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .32)),
       transparent 65%), var(--panel);
   }
   body.beat-playing .place-row{
     background:linear-gradient(90deg,
-      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .16)),
+      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .25)),
       transparent 70%);
-    border-bottom-color:hsl(var(--eq-hue) 90% 60% / calc(.25 + var(--eq-bass) * .5));
+    border-bottom-color:hsl(var(--eq-hue) 90% 60% / calc(.25 + var(--eq-bass) * .65));
   }
   /* the bright stages + the WHITE panels wash with the EQ */
   .song-stage::after,
@@ -115,11 +115,11 @@
      deepens with the level of the music */
   body.beat-playing .merch-stage.ph-light,
   body.beat-playing .release-stage.light{
-    background:hsl(var(--eq-hue) 72% calc(92% - var(--eq-bass) * 32%));
+    background:hsl(var(--eq-hue) 72% calc(92% - var(--eq-bass) * 40%));
   }
   body.beat-playing .pbar{
-    border-top-color:hsl(var(--eq-hue) 95% 62% / calc(.4 + var(--eq-bass) * .6));
-    box-shadow:0 -12px 34px rgba(0,0,0,.5), 0 -2px calc(12px + var(--eq-bass) * 50px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-bass) * .7));
+    border-top-color:hsl(var(--eq-hue) 95% 62% / calc(.4 + var(--eq-bass) * .75));
+    box-shadow:0 -12px 34px rgba(0,0,0,.5), 0 -2px calc(12px + var(--eq-bass) * 75px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-bass) * .9));
   }
   body.beat-playing .ch-num{
     -webkit-text-stroke-color:hsl(var(--eq-hue) 90% 60% / calc(.55 + var(--eq-bass) * .45));
@@ -3346,7 +3346,7 @@ window.initStudio = function(){
          canvas, the mounted panel columns keep their 5-step
          hue ramp by height but their brightness follows the
          bass too, and the eqGlow light throws the bass color
-         into the room. Silent, everything settles back to
+         into the room (brighter Dec 4: caps raised, still below the old white-blowout levels). Silent, everything settles back to
          dark panels on dark walls. */
       var eqB = window.__eqBass || 0, eqM = window.__eqMid || 0, eqH = window.__eqHigh || 0;
       if(playing && !REDUCED && window.__eqHue != null){
@@ -3364,18 +3364,18 @@ window.initStudio = function(){
         for(var ti = 0; ti < tintTargets.length; ti++){
           var tt = tintTargets[ti];
           var bv = tt.band === 'bass' ? eqB : tt.band === 'mid' ? eqM : tt.band === 'high' ? eqH : (window.__eqLevel || 0);
-          if(tt.base) tt.mat.color.copy(tt.base).lerp(eqTint, 0.12 + bv * 0.35);
-          if(tt.mat.emissive){ tt.mat.emissive.copy(eqTint); tt.mat.emissiveIntensity = Math.min(0.8, bv * (tt.gain || 1) * 0.8); }
+          if(tt.base) tt.mat.color.copy(tt.base).lerp(eqTint, 0.12 + bv * 0.45);
+          if(tt.mat.emissive){ tt.mat.emissive.copy(eqTint); tt.mat.emissiveIntensity = Math.min(1.1, bv * (tt.gain || 1) * 1.0); }
         }
         for(var qi = 0; qi < eqPanels.length; qi++){
           var qp = eqPanels[qi];
           var qv = eqB;  /* bass-only: every column step follows the low end */
           qp.mat.emissive.setHSL((hueN + qp.f * 0.19 + 1) % 1, 0.9, 0.42);
-          qp.mat.emissiveIntensity = Math.min(0.85, 0.12 + qv * 0.75);
-          if(qp.base) qp.mat.color.copy(qp.base).lerp(qp.mat.emissive, 0.06 + qv * 0.14);
+          qp.mat.emissiveIntensity = Math.min(1.1, 0.12 + qv * 1.1);
+          if(qp.base) qp.mat.color.copy(qp.base).lerp(qp.mat.emissive, 0.06 + qv * 0.2);
         }
         eqGlow.color.setHSL(hueN, 0.8, 0.5);
-        eqGlow.intensity = eqB * 2.4;  /* bass-only (Dec 4, 2026): the glow throws the low end into the room — reads-3d: 4.2 -> 2.4 */
+        eqGlow.intensity = eqB * 3.4;  /* bass-only, brighter (Dec 4, 2026): still below the old 4.2 blast level */
       } else {
         for(var tj = 0; tj < tintTargets.length; tj++){
           var tb = tintTargets[tj];
