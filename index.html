@@ -62,16 +62,16 @@
   body.beat-playing .album-panel,
   body.beat-playing .sync,
   body.beat-playing .beat-list{
-    border-color:hsl(var(--eq-hue) 92% 62% / calc(.3 + var(--eq-level) * .7));
-    box-shadow:0 0 calc(10px + var(--eq-level) * 60px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-level) * .7)),
+    border-color:hsl(var(--eq-hue) 92% 62% / calc(.3 + var(--eq-bass) * .7));
+    box-shadow:0 0 calc(10px + var(--eq-bass) * 60px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-bass) * .7)),
                inset 0 0 calc(var(--eq-bass) * 60px) hsl(var(--eq-hue) 95% 50% / calc(var(--eq-bass) * .32));
   }
   body.beat-playing .song,
   body.beat-playing .release,
   body.beat-playing .merch{
     background:linear-gradient(160deg,
-      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-mid) * .4)),
-      hsl(calc(var(--eq-hue) + 60) 88% 55% / calc(var(--eq-high) * .32)) 55%,
+      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .4)),
+      hsl(calc(var(--eq-hue) + 60) 88% 55% / calc(var(--eq-bass) * .32)) 55%,
       transparent 85%), var(--panel);
   }
   body.beat-playing .cfg-panel,
@@ -84,9 +84,9 @@
   }
   body.beat-playing .place-row{
     background:linear-gradient(90deg,
-      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-mid) * .16)),
+      hsl(var(--eq-hue) 88% 58% / calc(var(--eq-bass) * .16)),
       transparent 70%);
-    border-bottom-color:hsl(var(--eq-hue) 90% 60% / calc(.25 + var(--eq-level) * .5));
+    border-bottom-color:hsl(var(--eq-hue) 90% 60% / calc(.25 + var(--eq-bass) * .5));
   }
   /* the bright stages + the WHITE panels wash with the EQ */
   .song-stage::after,
@@ -103,11 +103,11 @@
   body.beat-playing .merch-stage::after,
   body.beat-playing .album-cover::after,
   body.beat-playing .release-stage::after{
-    opacity:calc(var(--eq-level) * 1);
+    opacity:calc(var(--eq-bass) * 1);
   }
   body.beat-playing .merch-stage.ph-light::after,
   body.beat-playing .release-stage.light::after{
-    opacity:calc(.3 + var(--eq-level) * .7);
+    opacity:calc(.3 + var(--eq-bass) * .7);
   }
   /* the WHITE panels themselves change color with the EQ — the
      light merch stage and the light album-art stage don't just
@@ -115,14 +115,14 @@
      deepens with the level of the music */
   body.beat-playing .merch-stage.ph-light,
   body.beat-playing .release-stage.light{
-    background:hsl(var(--eq-hue) 72% calc(92% - var(--eq-level) * 32%));
+    background:hsl(var(--eq-hue) 72% calc(92% - var(--eq-bass) * 32%));
   }
   body.beat-playing .pbar{
-    border-top-color:hsl(var(--eq-hue) 95% 62% / calc(.4 + var(--eq-level) * .6));
-    box-shadow:0 -12px 34px rgba(0,0,0,.5), 0 -2px calc(12px + var(--eq-level) * 50px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-level) * .7));
+    border-top-color:hsl(var(--eq-hue) 95% 62% / calc(.4 + var(--eq-bass) * .6));
+    box-shadow:0 -12px 34px rgba(0,0,0,.5), 0 -2px calc(12px + var(--eq-bass) * 50px) hsl(var(--eq-hue) 95% 55% / calc(var(--eq-bass) * .7));
   }
   body.beat-playing .ch-num{
-    -webkit-text-stroke-color:hsl(var(--eq-hue) 90% 60% / calc(.55 + var(--eq-level) * .45));
+    -webkit-text-stroke-color:hsl(var(--eq-hue) 90% 60% / calc(.55 + var(--eq-bass) * .45));
   }
   @media (prefers-reduced-motion: reduce){
     body.beat-playing .song, body.beat-playing .release, body.beat-playing .merch,
@@ -2693,17 +2693,16 @@ window.initStudio = function(){
         o.material = cloned;
         padMats.push({ m: cloned, phase: padMats.length * 0.55, base: cloned.emissiveIntensity || 1 });
       }
-      /* the model's white panels LIGHT UP with the EQ — the
-         white sheet panels on the side walls (the curtains:
-         left wall rides the bass, right wall the highs), the
-         Speed Limit sign on the left wall (mids), the PS5's
-         white plates and white plastic (bass), the MIDI white
-         keys (overall level). Each gets a band + gain here;
-         the render loop drives its emissive from the same
-         analyser bands as the EQ canvas (window.__eqBass /
-         __eqMid / __eqHigh, written by the player). The two
+      /* the model's white panels LIGHT UP with the BASS ONLY
+         (Luther, Dec 4, 2026 — the site lights up with the
+         low end only, never the mids/highs): the white sheet
+         panels on the side walls, the Speed Limit sign, the
+         PS5's white plates and white plastic, the MIDI white
+         keys — every surface rides the bass band here, and
+         the render loop drives its emissive from
+         window.__eqBass (written by the player). The two
          curtains share one Cotton material in the model, so
-         each wall gets its own clone to glow on its own band. */
+         each wall gets its own clone to glow on its own. */
       var mat = o.material;
       if((nm === 'CurtainLeft' || nm === 'CurtainRight') && mat){
         var cMat = mat.clone();
@@ -2714,13 +2713,13 @@ window.initStudio = function(){
         if(cMat.color) cMat.color.setRGB(0.15, 0.18, 0.25);
         o.material = cMat;
         tintTargets.push({ mat: cMat, base: cMat.color ? cMat.color.clone() : null,
-                           band: nm === 'CurtainLeft' ? 'bass' : 'high', gain: 1.0 });
+                           band: 'bass', gain: 1.0 });
       } else if(mat && mat.name && !seenTint[mat.name] &&
          (mat.name === 'KeyWhite' || mat.name === 'SpeedLimitMat' ||
           mat.name === 'WhitePlastic' || mat.name === 'PS5White')){
         seenTint[mat.name] = true;
         tintTargets.push({ mat: mat, base: mat.color ? mat.color.clone() : null,
-          band: mat.name === 'SpeedLimitMat' ? 'mid' : (mat.name === 'KeyWhite' ? 'level' : 'bass'),
+          band: 'bass',
           gain: mat.name === 'KeyWhite' ? 1.15 : (mat.name === 'SpeedLimitMat' ? 2.7 : 2.1) });
       }
       /* ---- the front-of-room art + TV stop glowing white ----
@@ -3340,17 +3339,15 @@ window.initStudio = function(){
         }
       }
       pCeil.intensity = playing && !REDUCED ? 1.5 + Math.sin(t * 7.5) * 0.3 : 1.5;
-      /* the panels GLOW with the EQ — colored light on dark
-         surfaces, never white slabs: each tinted surface's
-         emissive takes its own band of the same analyser that
-         drives the EQ canvas (left wall sheet = bass, Speed
-         Limit sign = mids, right wall sheet = highs, PS5
-         plates = bass, white keys = overall level), the
-         mounted panel columns run as a 5-step EQ per side
-         (bottom = bass, top = highs, colored like the
-         visualizer's gradient), and the eqGlow light throws
-         their color into the room. Silent, everything settles
-         back to dark panels on dark walls. */
+      /* the panels GLOW with the BASS ONLY — colored light on
+         dark surfaces, never white slabs (Luther, Dec 4,
+         2026): every tinted surface's emissive follows the
+         bass band of the same analyser that drives the EQ
+         canvas, the mounted panel columns keep their 5-step
+         hue ramp by height but their brightness follows the
+         bass too, and the eqGlow light throws the bass color
+         into the room. Silent, everything settles back to
+         dark panels on dark walls. */
       var eqB = window.__eqBass || 0, eqM = window.__eqMid || 0, eqH = window.__eqHigh || 0;
       if(playing && !REDUCED && window.__eqHue != null){
         var hueN = (((window.__eqHue % 360) + 360) % 360) / 360;
@@ -3372,13 +3369,13 @@ window.initStudio = function(){
         }
         for(var qi = 0; qi < eqPanels.length; qi++){
           var qp = eqPanels[qi];
-          var qv = qp.f < 0.5 ? eqB + (eqM - eqB) * (qp.f * 2) : eqM + (eqH - eqM) * ((qp.f - 0.5) * 2);
+          var qv = eqB;  /* bass-only: every column step follows the low end */
           qp.mat.emissive.setHSL((hueN + qp.f * 0.19 + 1) % 1, 0.9, 0.42);
           qp.mat.emissiveIntensity = Math.min(0.85, 0.12 + qv * 0.75);
           if(qp.base) qp.mat.color.copy(qp.base).lerp(qp.mat.emissive, 0.06 + qv * 0.14);
         }
         eqGlow.color.setHSL(hueN, 0.8, 0.5);
-        eqGlow.intensity = (window.__eqLevel || 0) * 2.4;  /* reads-3d: 4.2 -> 2.4 — the glow blasting down on the figure was the biggest green source */
+        eqGlow.intensity = eqB * 2.4;  /* bass-only (Dec 4, 2026): the glow throws the low end into the room — reads-3d: 4.2 -> 2.4 */
       } else {
         for(var tj = 0; tj < tintTargets.length; tj++){
           var tb = tintTargets[tj];
