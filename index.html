@@ -132,7 +132,7 @@
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   html,body{overflow-x:clip}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:134px}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:204px}
   button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]),a.btn{min-height:2.25rem}
   a{color:var(--green)}
   img{max-width:100%;display:block}
@@ -449,7 +449,7 @@
 
   /* ---------- site-wide player + EQ ---------- */
   .pbar{position:fixed;left:0;right:0;bottom:0;z-index:80;color:#eef5ee;background:rgba(7,13,9,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(120,220,150,.38);box-shadow:0 -12px 34px rgba(0,0,0,.5);padding-bottom:env(safe-area-inset-bottom)}
-  .pbar-eq{display:block;width:100%;height:40px}
+  .pbar-eq{display:block;width:100%;height:110px}
   .pbar-in{max-width:1180px;margin:0 auto;padding:7px 18px 10px;display:flex;align-items:center;gap:14px}
   .pbar-controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
   .pbtn{width:38px;height:38px;border-radius:50%;border:1px solid rgba(120,220,150,.35);background:#18251a;color:#eef5ee;cursor:pointer;display:grid;place-items:center;font-size:.8rem;line-height:1;padding:0}
@@ -469,8 +469,8 @@
      same chapters, same panels, same player + EQ. Nothing is
      stripped out; rows wrap and grids stack, that's all. */
   @media (max-width:760px){
-    body{padding-bottom:118px}
-    .pbar-eq{height:34px}
+    body{padding-bottom:168px}
+    .pbar-eq{height:84px}
     .pbar-in{padding:5px 10px 8px;gap:9px}
     .pbtn{width:34px;height:34px;font-size:.72rem}
     .pbtn-main{width:44px;height:44px;font-size:.98rem}
@@ -1488,7 +1488,7 @@ window.addEventListener('resize', sizeViz);
 function drawIdleEQ(){
   var w = vizCanvas.width, h = vizCanvas.height;
   vizG.clearRect(0, 0, w, h);
-  var bw = Math.max(6, w / 72), gap = bw * 0.38, n = Math.floor(w / (bw + gap));
+  var bw = Math.max(5, w / 96), gap = bw * 0.38, n = Math.floor(w / (bw + gap));
   vizG.fillStyle = 'rgba(255,122,26,.32)';
   for(var i = 0; i < n; i++){ vizG.fillRect(i * (bw + gap), h - 3, bw, 3); }
 }
@@ -1523,7 +1523,7 @@ function drawViz(){
   var w = vizCanvas.width, h = vizCanvas.height;
   vizG.clearRect(0, 0, w, h);
   var playing = !audio.paused && !audio.ended;
-  var bw = Math.max(6, w / 72), gap = bw * 0.38, n = Math.floor(w / (bw + gap));
+  var bw = Math.max(5, w / 96), gap = bw * 0.38, n = Math.floor(w / (bw + gap));
   if(vizPeaks.length !== n) vizPeaks = new Array(n).fill(0);
   var vals = [], bass = 0, mid = 0, high = 0, have = false, hueNow = 130;
   if(analyser && freqData){
@@ -1576,11 +1576,15 @@ function drawViz(){
     have = true;
   }
   if(have){
+    /* LuMar visualizer paint: green at the base, sunset orange at
+       the peaks — the bars read as LuMar at a glance. hueNow above
+       still drives the 3D studio panels through the --eq-* CSS
+       variables; only the bar paint changes here. */
     var grad = vizG.createLinearGradient(0, h, 0, 0);
-    grad.addColorStop(0, 'hsl(' + hueNow + ', 85%, 40%)');
-    grad.addColorStop(0.55, 'hsl(' + (hueNow + 35) + ', 95%, 54%)');
-    grad.addColorStop(1, 'hsl(' + (hueNow + 80) + ', 95%, 68%)');
-    vizG.shadowColor = 'hsla(' + hueNow + ', 95%, 55%, .55)'; vizG.shadowBlur = 8;
+    grad.addColorStop(0, '#1fae54');
+    grad.addColorStop(0.55, '#7ed321');
+    grad.addColorStop(1, '#ff7a1a');
+    vizG.shadowColor = 'rgba(255,122,26,.45)'; vizG.shadowBlur = 8;
     vizG.fillStyle = grad;
     for(var i2 = 0; i2 < n; i2++){
       var vv2 = vals[i2] || 0;
