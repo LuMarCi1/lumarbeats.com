@@ -272,6 +272,9 @@
   .beat-row .mt{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.76rem;white-space:nowrap}
   .beat-row[aria-current="true"]{background:color-mix(in srgb, var(--green) 10%, var(--panel))}
   .beat-row .rowtag{flex:0 0 auto}
+  .beat-row .buybtn{flex:0 0 auto;background:var(--green);color:var(--green-ink);border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;white-space:nowrap}
+  .beat-row .buybtn:hover{background:var(--green-deep);color:#fff}
+  .pp-box.flash{outline:2px solid var(--green);outline-offset:3px}
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
   .step{border-top:3px solid var(--green);padding-top:12px}
   .step b{display:block;margin-bottom:5px}
@@ -281,6 +284,9 @@
     .config{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr}
     .beat-row .mt{display:none}
+    .beat-row .rowtag{display:none}
+    .beat-row{gap:8px;padding:11px 10px}
+    .beat-row .buybtn{padding:9px 13px;font-size:.86rem}
   }
 
   /* ---------- places: the road, as a chapter ---------- */
@@ -2250,7 +2256,7 @@ function refreshCfgBuy(){
   var b = BEATS[cfgBeat];
   var buy = document.getElementById('cfgBuy');
   buy.href = 'https://cash.app/$27lumar/' + curPrice;
-  buy.textContent = 'Buy \u00B7 $' + curPrice + ' \u00B7 Cash App';
+  buy.textContent = 'Buy \u00B7 $' + curPrice + ' lease \u00B7 Cash App';
   document.getElementById('cfgMail').href = 'mailto:lumarbeats@gmail.com?subject=' +
     encodeURIComponent('Beat order: ' + b.n + ' (' + curLicense + ', $' + curPrice + ')') +
     '&body=' + encodeURIComponent('I want "' + b.n + '" \u2014 ' + curLicense + ' license ($' + curPrice + '). I paid on Cash App ($27lumar) / am ready to pay. My receipt is attached.');
@@ -2284,8 +2290,17 @@ BEATS.forEach(function(b, i){
       '<span class="mt">' + b.bpm + ' BPM \u00B7 ' + b.key + ' \u00B7 ' + b.moodLabel + '</span>' +
       (b.excl ? '<span class="tag hot rowtag">Exclusive $370</span>' : '') +
     '</button>' +
+    '<button type="button" class="buybtn" aria-label="Buy ' + b.n + ' \u2014 $10 lease">Buy \u00B7 $10</button>' +
     '<button type="button" class="playbtn sm" data-pidx="' + (i + 1) + '" aria-label="Play preview of ' + b.n + '">\u25B6</button>';
   row.querySelector('.pick').addEventListener('click', function(){ selectBeat(i, false); });
+  row.querySelector('.buybtn').addEventListener('click', function(){
+    selectBeat(i, false);
+    document.querySelector('.lic[data-license="Non-Exclusive"]').click();
+    var box = document.getElementById('ppBox');
+    box.scrollIntoView({behavior:'smooth', block:'center'});
+    box.classList.add('flash');
+    setTimeout(function(){ box.classList.remove('flash'); }, 2200);
+  });
   listEl.appendChild(row);
 });
 document.getElementById('quizStoreLink').addEventListener('click', function(){ if(quizBeat >= 0) selectBeat(quizBeat, false); });
