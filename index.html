@@ -20,12 +20,12 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="LuMar Beats" />
 <meta property="og:title" content="LuMar Beats — Beats, Songs &amp; The Studio" />
-<meta property="og:description" content="Hear the music, lease the beats. Songs and the UNCENSORED album play full right on the site. $10 leases, $35 unlimited, $370 exclusive." />
+<meta property="og:description" content="Hear the music, lease the beats. Every beat is a full song — intro, 3 verses, 4 hooks, outro. $10 tagged lease, $35 unlimited, $370 complete beat with no tags: .wav stems + project file." />
 <meta property="og:url" content="https://lumarbeats.com/" />
 <meta property="og:image" content="https://lumarbeats.com/og-image.jpg?v=10" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="LuMar Beats — Beats, Songs &amp; The Studio" />
-<meta name="twitter:description" content="Hear the music, lease the beats. Songs and the UNCENSORED album play full right on the site. $10 leases, $35 unlimited, $370 exclusive." />
+<meta name="twitter:description" content="Hear the music, lease the beats. Every beat is a full song — intro, 3 verses, 4 hooks, outro. $10 tagged lease, $35 unlimited, $370 complete beat with no tags: .wav stems + project file." />
 <meta name="twitter:image" content="https://lumarbeats.com/og-image.jpg?v=10" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -499,6 +499,27 @@
   @media (max-width:760px){ #driftMark{width:180px;right:-46px;opacity:.04} }
   @media (prefers-reduced-motion: reduce){ .js-anim .chapter{opacity:1;transform:none;transition:none} }
 
+  /* ---------- Dec 11 cleanup pass ---------- */
+  section[id]{scroll-margin-top:78px}
+  .pbar-eq{height:34px;transition:height .45s ease}
+  .pbar.playing .pbar-eq{height:110px}
+  body{padding-bottom:128px}
+  .album-cover{aspect-ratio:1/1;min-height:0;align-self:start;width:100%}
+  .album-cover .ac-img{object-position:center 18%}
+  footer nav{display:flex;gap:16px;flex-wrap:wrap}
+  footer nav a{color:var(--muted);text-decoration:none;font-weight:600}
+  footer nav a:hover{color:var(--green)}
+  @media (max-width:760px){
+    section[id]{scroll-margin-top:122px}
+    body{padding-bottom:108px}
+    .pbar-eq{height:26px}
+    .pbar.playing .pbar-eq{height:84px}
+    .pbar-prog{flex-basis:42px;min-width:38px}
+    .pbar-times{font-size:.56rem}
+    .drop-stage{min-height:56svh}
+    .drop-fallback{display:block!important;filter:brightness(.5) saturate(1.05)}
+    .album-cover{min-height:0}
+  }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MusicGroup","name":"LuMar Beats","url":"https://lumarbeats.com/","genre":["Hip-Hop","Instrumental"],"sameAs":["https://www.tiktok.com/@lumarbeats","https://www.youtube.com/@Lumarbeats","https://www.instagram.com/alumarbeat","https://x.com/LuMar_Ci1","https://www.facebook.com/beatsbylumar","https://open.spotify.com/artist/53IoP7rPLlli9iTnbiz634","https://music.apple.com/us/artist/lumar-beats/1378797169","https://airbit.com/LuMarBeats"]}
@@ -676,8 +697,8 @@
 
     <div class="steps">
       <div class="step"><span class="n">STEP 1</span><b>Pick a beat + license</b><p>Play the previews and choose the license that fits your release — $10 Non-Exclusive or $35 Unlimited.</p></div>
-      <div class="step"><span class="n">STEP 2</span><b>Pay on Cash App</b><p>Send the exact amount to <b>$27lumar</b> and put the beat name + license in the payment note.</p></div>
-      <div class="step"><span class="n">STEP 3</span><b>Get your files by email</b><p>Email your receipt to <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> — the beat files and your license PDF come back to you.</p></div>
+      <div class="step"><span class="n">STEP 2</span><b>PayPal or Cash App</b><p>PayPal downloads instantly right here. On Cash App, send the exact amount to <b>$27lumar</b> and put the beat name + license in the payment note.</p></div>
+      <div class="step"><span class="n">STEP 3</span><b>Record</b><p>PayPal unlocks your tagged MP3 + license PDF on the spot. Cash App orders: email your receipt to <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> and the files come back to you.</p></div>
     </div>
   </section>
 
@@ -1068,44 +1089,59 @@
 
     <div class="merch-grid">
       <article class="merch" data-flip>
+        <div class="merch-stage"><div class="merch-view"><img class="mv-front" src="assets/merch-crew-seeiwon-front.jpg" alt="See I Won Ugly Christmas crewneck — black crewneck, front, Ci1 badge over snowflake and Christmas-light knit pattern" draggable="false" loading="lazy" decoding="async"><img class="mv-back" src="assets/merch-crew-seeiwon-back.jpg" alt="See I Won Ugly Christmas crewneck — back view with SEE I WON lettering over the knit pattern" draggable="false" loading="lazy" decoding="async" hidden></div><div class="merch-toggle" role="group" aria-label="View front or back"><button type="button" class="on" data-view="front">Front</button><button type="button" data-view="back">Back</button></div></div>
+        <div class="body"><h3>“See I Won” Ugly Christmas Crewneck</h3><p>Black Gildan 18000 crewneck. The Ci1 badge front and center over snowflakes and Christmas lights, “SEE I WON” across the back. The holiday drop.</p>
+          <div class="row"><span class="price">$49.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/pdp/1732933376632722255" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+</article>
+      <article class="merch" data-flip>
+        <div class="merch-stage"><div class="merch-view"><img class="mv-front" src="assets/merch-crew-bethat-front.jpg" alt="Be That Ugly Christmas crewneck — black crewneck, front, BE THAT lettering over pine trees and Christmas lights" draggable="false" loading="lazy" decoding="async"><img class="mv-back" src="assets/merch-crew-bethat-back.jpg" alt="Be That Ugly Christmas crewneck — back view over the pine-tree knit pattern" draggable="false" loading="lazy" decoding="async" hidden></div><div class="merch-toggle" role="group" aria-label="View front or back"><button type="button" class="on" data-view="front">Front</button><button type="button" data-view="back">Back</button></div></div>
+        <div class="body"><h3>“Be That” Ugly Christmas Crewneck</h3><p>Black Gildan 18000 crewneck. “BE THAT” big across a pine-tree and Christmas-lights knit — whatever you wanna be, just be that, holiday edition.</p>
+          <div class="row"><span class="price">$49.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/pdp/1732933378161021775" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+</article>
+      <article class="merch">
+        <div class="merch-stage"><div class="merch-view"><img src="assets/merch-crew-reindeer-front.jpg" alt="Reindeer Games Ugly Christmas crewneck — black crewneck with the Ci1 badge over red reindeer fair-isle knit" draggable="false" loading="lazy" decoding="async"></div></div>
+        <div class="body"><h3>“Reindeer Games” Ugly Christmas Crewneck</h3><p>Black Gildan 18000 crewneck. Red reindeer fair-isle all over with the Ci1 badge in the middle — the loud one at the party.</p>
+          <div class="row"><span class="price">$44.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/pdp/1732933376467702607" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+</article>
+      <article class="merch" data-flip>
         <div class="merch-stage"><div class="merch-view"><img class="mv-front" src="assets/merch-logo-tee.jpg" alt="LuMar Beats Logo Tee — black tee with the electric green LuMar Beats graffiti logo on the chest" draggable="false" loading="lazy" decoding="async"><img class="mv-back" src="assets/merch-logo-tee-back.jpg" alt="LuMar Beats Logo Tee — back of the black tee with “GET YOU ONE” in white block letters" draggable="false" loading="lazy" decoding="async" hidden></div><div class="merch-toggle" role="group" aria-label="View front or back"><button type="button" class="on" data-view="front">Front</button><button type="button" data-view="back">Back</button></div></div>
         <div class="body"><h3>LuMar Beats Logo Tee</h3><p>Electric Green logo on Black. The official LuMar Beats logo big across the chest, “GET YOU ONE” on the back. Comfort Colors 1717 heavyweight tee, sizes S–2XL.</p>
-          <div class="row"><span class="price">$36.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$36.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
 </article>
       <article class="merch">
         <div class="merch-stage"><div class="merch-view"><img src="assets/merch-ci1-tee.jpg" alt="Ci1 Classic Tee — black tee with the big white circular Ci1 badge on the chest and SEE I WON underneath" draggable="false" loading="lazy" decoding="async"></div></div>
         <div class="body"><h3>Ci1 Classic Tee</h3><p>Black Bella + Canvas tee. The white Ci1 badge big on the chest, “SEE I WON” underneath — the one that started the line, said louder.</p>
-          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
 </article>
       <article class="merch">
         <div class="merch-stage"><div class="merch-view"><img src="assets/merch-ci1-hoodie.jpg" alt="Ci1 Hoodie — black heavy blend hoodie with the white Ci1 badge" draggable="false" loading="lazy" decoding="async"></div></div>
         <div class="body"><h3>Ci1 Hoodie</h3><p>Black Gildan heavy blend hoodie, white Ci1 badge front and center. Studio-night weight.</p>
-          <div class="row"><span class="price">$49.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$49.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
       </article>
       <article class="merch">
         <div class="merch-stage"><div class="merch-view"><img src="assets/merch-ci1-hat.jpg" alt="Ci1 Dad Hat — black dad hat with embroidered Ci1 mark" draggable="false" loading="lazy" decoding="async"></div></div>
         <div class="body"><h3>Ci1 Dad Hat</h3><p>Black dad hat with the bold Ci1 mark embroidered in white thread — built thick so the stitching reads clean.</p>
-          <div class="row"><span class="price">$27.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$27.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
       </article>
       <article class="merch">
         <div class="merch-stage ph-light"><div class="merch-view pad"><img src="assets/ci1-badge-black.png" alt="Black circular Ci1 badge artwork used on the See I Won tee" draggable="false" loading="lazy" decoding="async"></div></div>
         <div class="body"><h3>“See I Won” Tee</h3><p>White tee, black Ci1 badge. Ci1 — I won. The statement piece of the line.</p>
-          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
       </article>
       <article class="merch">
         <div class="merch-stage ph-dark"><div class="merch-view pad"><img src="assets/ci1-badge-white.png" alt="White Ci1 badge artwork used on the die-cut sticker pack" draggable="false" loading="lazy" decoding="async"></div></div>
         <div class="body"><h3>Ci1 Sticker Pack</h3><p>Three die-cut Ci1 badge stickers — white badge for dark surfaces, black for light. Laptop, case, studio door.</p>
-          <div class="row"><span class="price">$9.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$9.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
       </article>
       <article class="merch" data-flip>
         <div class="merch-stage"><div class="merch-view"><img class="mv-front" src="assets/merch-bethat-3dblock-front.jpg" alt="“Be That” 3D Block Tee — black tee, front view, with “BE THAT!” in white 3D block letters with a green shadow" draggable="false" loading="lazy" decoding="async"><img class="mv-back" src="assets/merch-bethat-3dblock.jpg" alt="“Be That” 3D Block Tee — black tee, back view, with the saying “What ever you wanna be, just be that” in white bold block letters" draggable="false" loading="lazy" decoding="async" hidden></div><div class="merch-toggle" role="group" aria-label="View front or back"><button type="button" class="on" data-view="front">Front</button><button type="button" data-view="back">Back</button></div></div>
         <div class="body"><h3>“Be That” 3D Block Tee</h3><p>Black Comfort Colors 1717 tee. “BE THAT!” up front in chunky 3D block letters with a green shadow; the full line — “Be whatever you wanna be, just be that!” — big across the back in bold block type.</p>
-          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
 </article>
       <article class="merch" data-flip>
         <div class="merch-stage"><div class="merch-view"><img class="mv-front" src="assets/merch-bethat-bubble-front.jpg" alt="“Be That” Bubble Tee — black tee, front view, with “BE THAT!” in white graffiti bubble outlines" draggable="false" loading="lazy" decoding="async"><img class="mv-back" src="assets/merch-bethat-bubble.jpg" alt="“Be That” Bubble Tee — black tee, back view, with the saying “What ever you wanna be, just be that” in white bold block letters" draggable="false" loading="lazy" decoding="async" hidden></div><div class="merch-toggle" role="group" aria-label="View front or back"><button type="button" class="on" data-view="front">Front</button><button type="button" data-view="back">Back</button></div></div>
         <div class="body"><h3>“Be That” Bubble Tee</h3><p>Black Comfort Colors 1717 tee. “BE THAT!” up front in fat graffiti bubble outlines; the full line — “Be whatever you wanna be, just be that!” — big across the back in bold block type.</p>
-          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://www.tiktok.com/@lumarbeats" target="_blank" rel="noopener">TikTok Shop</a></div></div>
+          <div class="row"><span class="price">$29.99</span><a class="btn btn-green" href="https://shop.tiktok.com/us/store/lumar-beats/7495769872655354703" target="_blank" rel="noopener">TikTok Shop</a></div></div>
 </article>
     </div>
   </section>
@@ -1132,6 +1168,7 @@
   <div class="wrap">
     <img src="assets/lumar-logo.png" alt="" width="34" height="34" style="border-radius:8px" loading="lazy" decoding="async" />
     <span><b>LuMar Beats™</b> · Ci1™ · Be That™ — beats, music &amp; merch.</span>
+    <nav aria-label="Footer"><a href="#store">Beats from $10</a><a href="#music">Music</a><a href="#eras">Eras</a><a href="#shop">Merch</a></nav>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
   <div class="wrap"><span class="build-stamp">build 20261211-3 · 12cc188</span></div>
@@ -1498,8 +1535,14 @@ function drawIdleEQ(){
   var w = vizCanvas.width, h = vizCanvas.height;
   vizG.clearRect(0, 0, w, h);
   var bw = Math.max(5, w / 96), gap = bw * 0.38, n = Math.floor(w / (bw + gap));
-  vizG.fillStyle = 'rgba(255,122,26,.32)';
-  for(var i = 0; i < n; i++){ vizG.fillRect(i * (bw + gap), h - 3, bw, 3); }
+  var grad = vizG.createLinearGradient(0, h, 0, 0);
+  grad.addColorStop(0, 'rgba(31,174,84,.55)');
+  grad.addColorStop(1, 'rgba(255,122,26,.55)');
+  vizG.fillStyle = grad;
+  for(var i = 0; i < n; i++){
+    var bh = Math.max(3, h * (0.16 + 0.5 * Math.abs(Math.sin(i * 0.55)) * Math.abs(Math.sin(i * 0.13 + 1.2))));
+    vizG.fillRect(i * (bw + gap), h - bh, bw, bh);
+  }
 }
 function activeWraps(){
   var out = [];
@@ -1529,6 +1572,8 @@ function synthBar(i, n, t, bpm){
 }
 function drawViz(){
   vizRAF = requestAnimationFrame(drawViz);
+  var wantH = Math.max(20, vizCanvas.clientHeight * Math.min(window.devicePixelRatio || 1, 2));
+  if(Math.abs(vizCanvas.height - wantH) > 4) sizeViz();
   var w = vizCanvas.width, h = vizCanvas.height;
   vizG.clearRect(0, 0, w, h);
   var playing = !audio.paused && !audio.ended;
