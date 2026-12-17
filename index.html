@@ -557,7 +557,7 @@
   <div class="drop-stage">
     <div class="drop-marker" aria-hidden="true"><span class="dm-num">01</span><span class="dm-name">The Drop</span></div>
     <h1 class="sr-only">LuMar Beats</h1>
-    <canvas id="studio3d" aria-label="LuMar's studio in 3D — his Maschine MK3 and MIDI keyboard on the desk, three monitors, the big wooden LuMAR BEATS sign, his PS5, and little LuMar standing at the desk bobbing to the music. Drag to look around."></canvas>
+    <canvas id="studio3d" aria-label="LuMar's studio in 3D — his Maschine MK3 and MIDI keyboard on the desk, three monitors, the big wooden LuMAR BEATS sign and his PS5. Drag to look around — tap a screen to go there."></canvas>
     <div class="drop-shade" aria-hidden="true"></div>
     <img class="drop-fallback" id="dropFallback" src="assets/hero-still.jpg" alt="LuMar's studio — the big wooden LuMAR BEATS sign over three monitors, Maschine and keys under purple and blue light" />
     <img class="drop-logo" src="assets/lumar-logo-hero.png" alt="LuMar Beats — green graffiti logo" width="420" height="420" />
@@ -565,10 +565,10 @@
   <div class="drop-copy">
     <p>Hip-hop &amp; R&amp;B instrumentals from Beaufort to the world — made right here in this room, on a Maschine MK3 and a MIDI keyboard. Nothing else. Scroll the journey — find your beat, license it direct, and hear every era of the sound.</p>
     <div class="drop-cta">
-      <a class="btn btn-green" href="#find">Find your beat</a>
-      <a class="btn btn-ghost" href="#store">Shop beats — from $10</a>
+      <a class="btn btn-green" href="#store">Shop beats — from $10</a>
+      <a class="btn btn-ghost" href="#find">Find your beat</a>
     </div>
-    <div class="scroll-cue"><span class="cue-drag">Drag to look around the studio &middot; </span>scroll — the journey starts</div>
+    <div class="scroll-cue"><span class="cue-drag">Drag to look around &middot; tap a screen to go there &middot; </span>scroll — the journey starts</div>
   </div>
 </section>
 
@@ -590,9 +590,51 @@
 
 <main class="wrap">
 
-  <!-- ============ 02 · FIND YOUR BEAT ============ -->
+  <!-- ============ 02 · THE STORE ============ -->
+  <section class="chapter" id="store">
+    <div class="ch-head"><span class="ch-num">02</span><div><h2>The Store</h2></div></div>
+    <p class="ch-sub">The beat <em>is</em> the product. Pick one, play the preview, hit Buy — $10 Non-Exclusive or $35 Unlimited. PayPal downloads instantly, Cash App orders come back by email. Full catalog of 48 lives on <a href="https://airbit.com/LuMarBeats" target="_blank" rel="noopener">Airbit</a>. Every beat here is a <b>full arrangement — intro, 3 verses, 4 hooks and an outro</b>. Not a loop. A whole song, ready to record on.</p>
+
+    <div class="beat-list" id="beatList" role="list" aria-label="These instrumentals"></div>
+
+    <div class="checkout" id="checkout" style="margin-top:22px;border:1px solid #262626;border-radius:14px;padding:18px;background:#101010">
+      <h3 id="cfgName">You’re Nothing Like No Other</h3>
+      <div class="cfg-meta" id="cfgMeta">112 BPM · D minor · Romantic</div>
+<div class="lic-row" role="group" aria-label="Choose a license">
+          <button type="button" class="lic" data-license="Non-Exclusive" data-price="10" aria-pressed="true">
+            <b>Non-Exclusive</b><span>Start here. Full song — intro, 3 verses, 4 hooks, outro — as a tagged MP3, yours to record and release.</span>
+            <span class="price">$10</span>
+          </button>
+          <button type="button" class="lic" data-license="Unlimited" data-price="35" aria-pressed="false">
+            <b>Unlimited</b><span>The same full tagged MP3, no caps holding you back — push the record as far as it goes.</span>
+            <span class="price">$35</span>
+          </button>
+        </div>
+<div class="cfg-buyrow">
+          <a class="btn btn-green" id="cfgBuy" href="https://cash.app/$27lumar/10" target="_blank" rel="noopener">Buy · $10 · Cash App</a>
+          <a class="btn btn-ghost" id="cfgMail" href="mailto:lumarbeats@gmail.com?subject=Beat%20order">Claim it by email instead</a>
+        </div>
+<div class="pp-box" id="ppBox">
+          <div class="pp-head"><b>Instant Download — Pay with PayPal</b><span id="ppLabelDetail">$10 · Non-Exclusive · You’re Nothing Like No Other</span></div>
+          <div class="pp-btn" id="ppBtn"></div>
+          <p class="pp-note">One button — Pay Later and card options open inside PayPal’s secure window. Your MP3 + license PDF unlock right here the second it goes through.</p>
+          <p class="pp-note" id="ppMsg" aria-live="polite"></p>
+          <p class="pp-note" id="ppFallback" hidden>PayPal didn’t load — Cash App above works the same, and your files + license come back by email.</p>
+          <div class="pp-delivery" id="ppDelivery" hidden></div>
+        </div>
+<div class="excl-box" id="cfgExcl" hidden>
+          <b>Exclusive — $370 · the complete beat, no tags</b>
+          <span>This is the whole folder: every sound as its own .wav stem file plus the project file, so you can change the sounds on each track — and no producer tag anywhere. Buying Exclusive ends leasing for this beat — the $10 / $35 leases stay live only until an exclusive sells. Exclusive is handled by email, not instant checkout.</span>
+          <a class="btn btn-ghost" id="cfgExclMail" href="mailto:lumarbeats@gmail.com?subject=Exclusive%20inquiry">Email for Exclusive</a>
+        </div>
+    </div>
+  </section>
+
+
+
+  <!-- ============ 03 · FIND YOUR BEAT ============ -->
   <section class="chapter" id="find">
-    <div class="ch-head"><span class="ch-num">02</span><div><h2>Find Your Beat</h2></div></div>
+    <div class="ch-head"><span class="ch-num">03</span><div><h2>Find Your Beat</h2></div></div>
     <p class="ch-sub">Three questions, one beat. Answer honestly and the journey drops you on the LuMar instrumental that fits — already playing, license ready.</p>
 
     <form class="quiz" id="quizForm">
@@ -639,73 +681,6 @@
         </div>
       </div>
     </form>
-  </section>
-
-  <!-- ============ 03 · THE STORE ============ -->
-  <section class="chapter" id="store">
-    <div class="ch-head"><span class="ch-num">03</span><div><h2>The Store</h2></div></div>
-    <p class="ch-sub">The beat <em>is</em> the product. Pick one and the record re-skins to it — BPM, key and mood pressed right on the label. Pay with PayPal and download instantly, or pay on Cash App and the files and license PDF come back by email. Full catalog of 48 lives on <a href="https://airbit.com/LuMarBeats" target="_blank" rel="noopener">Airbit</a>. Every beat here is a <b>full arrangement — intro, 3 verses, 4 hooks and an outro</b>. Not a loop. A whole song, ready to record on.</p>
-
-    <div class="steps" style="margin:0 0 26px" aria-label="What you get with every beat">
-      <div class="step"><span class="n">FULL SONG</span><b>Intro · 3 verses · 4 hooks · outro</b><p>Every beat is arranged start to finish — the whole record structure is already there. Write to it, record, done.</p></div>
-      <div class="step"><span class="n">LEASE · $10 / $35</span><b>Tagged MP3</b><p>The full beat as a tagged MP3 with your license PDF — yours to record and release. Instant download with PayPal.</p></div>
-      <div class="step"><span class="n">COMPLETE BEAT · $370 EXCLUSIVE</span><b>No tags — every sound separate</b><p>Want it with no tags? Buy the complete beat: a folder with every sound as its own .wav stem file, plus the project file — so you can change the sounds on each track and mix it your way.</p></div>
-    </div>
-
-    <div class="config">
-      <div class="vinyl-wrap">
-        <div class="vinyl" id="cfgVinyl" aria-hidden="true">
-          <div class="vlabel" id="cfgLabel"><span id="cfgLabelText">You’re Nothing Like No Other</span></div>
-          <div class="hole"></div>
-        </div>
-        <div class="vinyl-cap" id="cfgVinylCap">YOU’RE NOTHING LIKE NO OTHER · 112 BPM · D MINOR</div>
-      </div>
-      <div class="cfg-panel">
-        <div class="tagrow" style="margin-bottom:8px" id="cfgTags"></div>
-        <h3 id="cfgName">You’re Nothing Like No Other</h3>
-        <div class="cfg-meta" id="cfgMeta">112 BPM · D minor · Romantic</div>
-        <p class="desc" id="cfgDesc"></p>
-        <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px">
-          <button type="button" class="playbtn" id="cfgPlay" data-pidx="1" aria-label="Play the selected beat preview">▶</button>
-          <span style="color:var(--muted);font-size:.88rem">30-second preview — plays in the bar below, keeps rolling through the whole catalog.</span>
-        </div>
-        <div class="lic-row" role="group" aria-label="Choose a license">
-          <button type="button" class="lic" data-license="Non-Exclusive" data-price="10" aria-pressed="true">
-            <b>Non-Exclusive</b><span>Start here. Full song — intro, 3 verses, 4 hooks, outro — as a tagged MP3, yours to record and release.</span>
-            <span class="price">$10</span>
-          </button>
-          <button type="button" class="lic" data-license="Unlimited" data-price="35" aria-pressed="false">
-            <b>Unlimited</b><span>The same full tagged MP3, no caps holding you back — push the record as far as it goes.</span>
-            <span class="price">$35</span>
-          </button>
-        </div>
-        <div class="cfg-buyrow">
-          <a class="btn btn-green" id="cfgBuy" href="https://cash.app/$27lumar/10" target="_blank" rel="noopener">Buy · $10 · Cash App</a>
-          <a class="btn btn-ghost" id="cfgMail" href="mailto:lumarbeats@gmail.com?subject=Beat%20order">Claim it by email instead</a>
-        </div>
-        <div class="pp-box" id="ppBox">
-          <div class="pp-head"><b>Instant Download — Pay with PayPal</b><span id="ppLabelDetail">$10 · Non-Exclusive · You’re Nothing Like No Other</span></div>
-          <div class="pp-btn" id="ppBtn"></div>
-          <p class="pp-note">One button — Pay Later and card options open inside PayPal’s secure window. Your MP3 + license PDF unlock right here the second it goes through.</p>
-          <p class="pp-note" id="ppMsg" aria-live="polite"></p>
-          <p class="pp-note" id="ppFallback" hidden>PayPal didn’t load — Cash App above works the same, and your files + license come back by email.</p>
-          <div class="pp-delivery" id="ppDelivery" hidden></div>
-        </div>
-        <div class="excl-box" id="cfgExcl" hidden>
-          <b>Exclusive — $370 · the complete beat, no tags</b>
-          <span>This is the whole folder: every sound as its own .wav stem file plus the project file, so you can change the sounds on each track — and no producer tag anywhere. Buying Exclusive ends leasing for this beat — the $10 / $35 leases stay live only until an exclusive sells. Exclusive is handled by email, not instant checkout.</span>
-          <a class="btn btn-ghost" id="cfgExclMail" href="mailto:lumarbeats@gmail.com?subject=Exclusive%20inquiry">Email for Exclusive</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="beat-list" id="beatList" role="list" aria-label="These instrumentals"></div>
-
-    <div class="steps">
-      <div class="step"><span class="n">STEP 1</span><b>Pick a beat + license</b><p>Play the previews and choose the license that fits your release — $10 Non-Exclusive or $35 Unlimited.</p></div>
-      <div class="step"><span class="n">STEP 2</span><b>PayPal or Cash App</b><p>PayPal downloads instantly right here. On Cash App, send the exact amount to <b>$27lumar</b> and put the beat name + license in the payment note.</p></div>
-      <div class="step"><span class="n">STEP 3</span><b>Record</b><p>PayPal unlocks your tagged MP3 + license PDF on the spot. Cash App orders: email your receipt to <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> and the files come back to you.</p></div>
-    </div>
   </section>
 
   <!-- ============ 04 · THE PLACES ============ -->
@@ -2221,38 +2196,25 @@ document.getElementById('quizRetake').addEventListener('click', function(){
   document.getElementById('find').scrollIntoView({ behavior: 'smooth' });
 });
 
-/* ================= 03 · store configurator ================= */
+/* ================= 02 · store checkout ================= */
 var cfgBeat = 0, curLicense = 'Non-Exclusive', curPrice = 10;
-var cfgLabel = document.getElementById('cfgLabel');
-var cfgLabelText = document.getElementById('cfgLabelText');
 function selectBeat(i, scroll){
   cfgBeat = i;
   var b = BEATS[i];
   document.getElementById('cfgName').textContent = b.n;
-  document.getElementById('cfgMeta').textContent = b.bpm + ' BPM \u00B7 ' + b.key + ' \u00B7 ' + b.moodLabel;
-  document.getElementById('cfgDesc').textContent = b.d;
-  document.getElementById('cfgVinylCap').textContent = b.n.toUpperCase() + ' \u00B7 ' + b.bpm + ' BPM \u00B7 ' + b.key.toUpperCase();
-  document.getElementById('cfgPlay').setAttribute('data-pidx', String(i + 1));
-  var tags = '';
-  if(b.hot) tags += '<span class="tag hot">Defining track</span>';
-  if(b.excl) tags += '<span class="tag hot">Exclusive available</span><span class="tag">LuMar Demo</span>';
-  tags += '<span class="tag">30-sec preview</span>';
-  document.getElementById('cfgTags').innerHTML = tags;
-  cfgLabel.style.background = b.color;
-  var old = cfgLabel.querySelector('img');
-  if(old) old.remove();
-  if(b.cover){
-    var im = document.createElement('img');
-    im.src = b.cover; im.alt = '';
-    cfgLabel.insertBefore(im, cfgLabelText);
-  }
-  cfgLabelText.textContent = b.n;
+  document.getElementById('cfgMeta').textContent = b.bpm + ' BPM · ' + b.key + ' · ' + b.moodLabel;
   document.getElementById('cfgExcl').hidden = !b.excl;
   document.querySelectorAll('.beat-row').forEach(function(r, ri){
     r.setAttribute('aria-current', ri === i ? 'true' : 'false');
   });
   refreshCfgBuy();
   refreshCards();
+  if(scroll){
+    var co = document.getElementById('checkout');
+    if(co) co.scrollIntoView({behavior:'smooth', block:'nearest'});
+    var box = document.getElementById('ppBox');
+    if(box){ box.classList.add('flash'); setTimeout(function(){ box.classList.remove('flash'); }, 2200); }
+  }
 }
 function refreshCfgBuy(){
   var b = BEATS[cfgBeat];
@@ -2286,7 +2248,7 @@ BEATS.forEach(function(b, i){
   row.setAttribute('aria-current', i === 0 ? 'true' : 'false');
   var num = (i + 1 < 10 ? '0' : '') + (i + 1);
   row.innerHTML =
-    '<button type="button" class="pick" aria-label="Show ' + b.n + ' on the record">' +
+    '<button type="button" class="pick" aria-label="Choose ' + b.n + ' — open its checkout">' +
       '<span class="num">' + num + '</span>' +
       '<span class="nm">' + b.n + '</span>' +
       '<span class="mt">' + b.bpm + ' BPM \u00B7 ' + b.key + ' \u00B7 ' + b.moodLabel + '</span>' +
@@ -2294,18 +2256,14 @@ BEATS.forEach(function(b, i){
     '</button>' +
     '<button type="button" class="buybtn" aria-label="Buy ' + b.n + ' \u2014 $10 lease">Buy \u00B7 $10</button>' +
     '<button type="button" class="playbtn sm" data-pidx="' + (i + 1) + '" aria-label="Play preview of ' + b.n + '">\u25B6</button>';
-  row.querySelector('.pick').addEventListener('click', function(){ selectBeat(i, false); });
+  row.querySelector('.pick').addEventListener('click', function(){ selectBeat(i, true); });
   row.querySelector('.buybtn').addEventListener('click', function(){
-    selectBeat(i, false);
+    selectBeat(i, true);
     document.querySelector('.lic[data-license="Non-Exclusive"]').click();
-    var box = document.getElementById('ppBox');
-    box.scrollIntoView({behavior:'smooth', block:'center'});
-    box.classList.add('flash');
-    setTimeout(function(){ box.classList.remove('flash'); }, 2200);
   });
   listEl.appendChild(row);
 });
-document.getElementById('quizStoreLink').addEventListener('click', function(){ if(quizBeat >= 0) selectBeat(quizBeat, false); });
+document.getElementById('quizStoreLink').addEventListener('click', function(){ if(quizBeat >= 0) selectBeat(quizBeat, true); });
 selectBeat(0, false);
 </script>
 
@@ -2687,6 +2645,7 @@ window.initStudio = function(){
   var padMats = [];
   var tintTargets = []; /* {mat, base, band, gain} — the model's white surfaces (wall sheets, sign, PS5 plates, white keys) that LIGHT UP with their band of the EQ */
   var lilHead = null, lilBody = null, lilBase = null; /* little Luther, wired to bob below */
+  var scrL = null, scrM = null, scrR = null, monL = null, monM = null, monR = null; /* the three monitors — live screens, click doors (Dec 17 revamp) */
   var shirtBack = null; /* the 'GET YOU ONE' back-print mesh (v10 model), refitted onto the warped shirt below */
   var headPivot = null, lilBodyRest = null; /* the neck pivot the head is reparented onto, and the body's locked rest transform */
   var bobLvl = 0, bobPhase = 0;
@@ -2708,6 +2667,13 @@ window.initStudio = function(){
       if(nm === 'LittleLumar_Head' && !lilHead) lilHead = o;
       if(nm === 'LittleLumar_Body' && !lilBody) lilBody = o;
       if(nm === 'LL_ShirtBack' && !shirtBack) shirtBack = o;
+      if(nm === 'LittleLumar_Head' || nm === 'LittleLumar_Body' || nm === 'LL_ShirtBack'){ o.visible = false; }
+      if(nm === 'Screen_-0.64') scrL = o;
+      if(nm === 'Screen_0.02') scrM = o;
+      if(nm === 'Screen_0.66') scrR = o;
+      if(nm === 'Monitor_-0.64') monL = o;
+      if(nm === 'Monitor_0.02') monM = o;
+      if(nm === 'Monitor_0.66') monR = o;
       if(!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
       /* ---- sharper textures at a grazing angle (Dec 1): the
@@ -2860,6 +2826,7 @@ window.initStudio = function(){
         if(mat.metalness !== undefined) mat.metalness = rm.m;
       }
     });
+    try{ setupLiveScreens(); }catch(e){}
     /* The hoodie warp is RETIRED (realism round, Nov 19): the new
        body in studio12.glb is authored with its final shape — a
        barrelled torso, rounded shoulders, arms and hands — so there
@@ -2954,7 +2921,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'It drifts with the music — drag to look around, let go and it eases back to center \u00B7 build 20261217-1 · b1c1604 \u00B7 ';
+    if(cue) cue.textContent = 'Tap a screen to go there — drag to look around, let go and it eases back to center \u00B7 build 20261217-1 · b1c1604 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
@@ -3175,6 +3142,119 @@ window.initStudio = function(){
      another element instead of the canvas. */
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
+
+  /* ---------- LIVE SCREENS + CLICK DOORS (Dec 17, 2026 — revamp, idea B) ----------
+     The three monitors are the front doors of the site. Each screen runs a
+     live canvas texture — left cycles the beats for sale, middle is LuMar On
+     The Track, right is the streaming stores — and a tap on a screen (not a
+     drag) opens its door. If any of this fails, the baked screens stay and
+     the room still renders. */
+  var liveScreens = [];
+  var liveByKind = {};
+  var beatCycle = 0;
+  function drawScreenCard(rec, top, title, lines, foot){
+    var ctx = rec.ctx, W = 512, H = 288;
+    ctx.fillStyle = '#0a120b'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#2bff6e'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, W - 20, H - 20);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#2bff6e'; ctx.font = 'bold 25px Arial';
+    ctx.fillText(top, 30, 54);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px Arial';
+    var words = String(title).split(' '), line = '', y = 116;
+    for(var wi = 0; wi < words.length; wi++){
+      var test = line ? line + ' ' + words[wi] : words[wi];
+      if(ctx.measureText(test).width > 452 && line){ ctx.fillText(line, 30, y); line = words[wi]; y += 48; }
+      else line = test;
+    }
+    if(line) ctx.fillText(line, 30, y);
+    ctx.fillStyle = '#b8d8bf'; ctx.font = '26px Arial';
+    var ly = y + 44;
+    for(var li = 0; li < lines.length; li++){ ctx.fillText(lines[li], 30, ly); ly += 34; }
+    ctx.fillStyle = '#2bff6e'; ctx.font = 'bold 25px Arial';
+    ctx.fillText(foot, 30, H - 28);
+    rec.tex.needsUpdate = true;
+  }
+  function drawBeatScreen(i){
+    var rec = liveByKind.store; if(!rec) return;
+    var b = (typeof BEATS !== 'undefined' && BEATS[i]) ? BEATS[i] : null;
+    if(!b){ drawScreenCard(rec, 'BEAT STORE', 'Fresh beats', ['$10 · $35 · $370'], 'TAP TO SHOP'); return; }
+    drawScreenCard(rec, 'BEAT STORE', b.n, [b.bpm + ' BPM · ' + b.key + ' · ' + b.moodLabel, '$10 Non-Exclusive · $35 Unlimited'], 'TAP TO SHOP');
+  }
+  function drawAllScreens(){
+    drawBeatScreen(beatCycle);
+    if(liveByKind.youtube) drawScreenCard(liveByKind.youtube, 'LUMAR ON THE TRACK', 'Latest Shorts', ['New Shorts on YouTube', '@Lumarbeats'], 'TAP TO WATCH');
+    if(liveByKind.stream) drawScreenCard(liveByKind.stream, 'STREAMING', 'Everywhere', ['Spotify · Apple Music', 'All the music, all the eras'], 'TAP TO LISTEN');
+  }
+  function makeLiveScreen(mesh, kind){
+    if(!mesh || !mesh.material) return null;
+    var canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 288;
+    var ctx = canvas.getContext('2d');
+    var tex = new THREE.CanvasTexture(canvas);
+    try{ tex.colorSpace = THREE.SRGBColorSpace; }catch(e){}
+    try{ tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
+    var mat = mesh.material.clone();
+    mat.map = tex; mat.emissiveMap = tex;
+    mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 0.85;
+    mat.needsUpdate = true;
+    mesh.material = mat;
+    var rec = { mesh: mesh, kind: kind, ctx: ctx, tex: tex };
+    liveScreens.push(rec); liveByKind[kind] = rec;
+    return rec;
+  }
+  function setupLiveScreens(){
+    if(!window.THREE || !THREE.CanvasTexture) return;
+    makeLiveScreen(scrL, 'store');
+    makeLiveScreen(scrM, 'youtube');
+    makeLiveScreen(scrR, 'stream');
+    if(!liveScreens.length) return;
+    drawAllScreens();
+    setInterval(function(){
+      if(document.hidden || !liveByKind.store) return;
+      if(typeof BEATS === 'undefined' || !BEATS.length) return;
+      beatCycle = (beatCycle + 1) % BEATS.length;
+      drawBeatScreen(beatCycle);
+    }, 4000);
+  }
+
+  /* ---------- CLICK A SCREEN, GO THERE (Dec 17, 2026 — revamp) ----------
+     A tap (not a drag) on a monitor opens its door. Left = beat store,
+     middle = LuMar On The Track on YouTube, right = streaming. Hovering
+     a screen shows the pointer so people know it is tappable. */
+  var downX = 0, downY = 0, downT = 0;
+  var screenRay = new THREE.Raycaster();
+  function screenAt(e){
+    if(!scrL && !scrM && !scrR) return null;
+    var r = canvas.getBoundingClientRect();
+    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    var ny = -((e.clientY - r.top) / r.height) * 2 + 1;
+    screenRay.setFromCamera({ x: nx, y: ny }, camera);
+    var targets = [];
+    if(scrL) targets.push(scrL); if(scrM) targets.push(scrM); if(scrR) targets.push(scrR);
+    if(monL) targets.push(monL); if(monM) targets.push(monM); if(monR) targets.push(monR);
+    var hits = screenRay.intersectObjects(targets, false);
+    if(!hits.length) return null;
+    var nm = hits[0].object.name || '';
+    if(nm === 'Screen_-0.64' || nm === 'Monitor_-0.64') return 'store';
+    if(nm === 'Screen_0.02' || nm === 'Monitor_0.02') return 'youtube';
+    if(nm === 'Screen_0.66' || nm === 'Monitor_0.66') return 'stream';
+    return null;
+  }
+  canvas.addEventListener('pointerdown', function(e){ downX = e.clientX; downY = e.clientY; downT = performance.now(); });
+  canvas.addEventListener('pointerup', function(e){
+    if(Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+    if(performance.now() - downT > 600) return;
+    var where = null;
+    try{ where = screenAt(e); }catch(err){ where = null; }
+    if(where === 'store'){ var s = document.getElementById('store'); if(s) s.scrollIntoView({ behavior: 'smooth' }); }
+    else if(where === 'youtube'){ window.open('https://www.youtube.com/@Lumarbeats', '_blank', 'noopener'); }
+    else if(where === 'stream'){ var m = document.getElementById('music'); if(m) m.scrollIntoView({ behavior: 'smooth' }); }
+  });
+  canvas.addEventListener('pointermove', function(e){
+    if(dragging) return;
+    var where = null;
+    try{ where = screenAt(e); }catch(err){ where = null; }
+    canvas.style.cursor = where ? 'pointer' : '';
+  });
 
   function size(){
     var w = canvas.clientWidth || drop.clientWidth || 300;
