@@ -2646,6 +2646,7 @@ window.initStudio = function(){
   var tintTargets = []; /* {mat, base, band, gain} — the model's white surfaces (wall sheets, sign, PS5 plates, white keys) that LIGHT UP with their band of the EQ */
   var lilHead = null, lilBody = null, lilBase = null; /* little Luther, wired to bob below */
   var scrL = null, scrM = null, scrR = null, monL = null, monM = null, monR = null; /* the three monitors — live screens, click doors (Dec 17 revamp) */
+  var screenMeshes = [], monitorMeshes = []; /* collected by prefix — GLTF mangles dotted names (Screen_-0.64 -> Screen_-064) */
   var shirtBack = null; /* the 'GET YOU ONE' back-print mesh (v10 model), refitted onto the warped shirt below */
   var headPivot = null, lilBodyRest = null; /* the neck pivot the head is reparented onto, and the body's locked rest transform */
   var bobLvl = 0, bobPhase = 0;
@@ -2668,12 +2669,8 @@ window.initStudio = function(){
       if(nm === 'LittleLumar_Body' && !lilBody) lilBody = o;
       if(nm === 'LL_ShirtBack' && !shirtBack) shirtBack = o;
       if(nm === 'LittleLumar_Head' || nm === 'LittleLumar_Body' || nm === 'LL_ShirtBack'){ o.visible = false; }
-      if(nm === 'Screen_-0.64') scrL = o;
-      if(nm === 'Screen_0.02') scrM = o;
-      if(nm === 'Screen_0.66') scrR = o;
-      if(nm === 'Monitor_-0.64') monL = o;
-      if(nm === 'Monitor_0.02') monM = o;
-      if(nm === 'Monitor_0.66') monR = o;
+      if(nm.indexOf('Screen_') === 0) screenMeshes.push(o);
+      if(nm.indexOf('Monitor_') === 0) monitorMeshes.push(o);
       if(!o.isMesh) return;
       o.castShadow = true; o.receiveShadow = true;
       /* ---- sharper textures at a grazing angle (Dec 1): the
@@ -3194,7 +3191,7 @@ window.initStudio = function(){
     try{ tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
     var mat = mesh.material.clone();
     mat.map = tex; mat.emissiveMap = tex;
-    mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 0.85;
+    mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 1.1;
     mat.needsUpdate = true;
     mesh.material = mat;
     var rec = { mesh: mesh, kind: kind, ctx: ctx, tex: tex };
@@ -3203,6 +3200,10 @@ window.initStudio = function(){
   }
   function setupLiveScreens(){
     if(!window.THREE || !THREE.CanvasTexture) return;
+    screenMeshes.sort(function(a, b){ return a.position.x - b.position.x; });
+    monitorMeshes.sort(function(a, b){ return a.position.x - b.position.x; });
+    scrL = screenMeshes[0] || null; scrM = screenMeshes[1] || null; scrR = screenMeshes[2] || null;
+    monL = monitorMeshes[0] || null; monM = monitorMeshes[1] || null; monR = monitorMeshes[2] || null;
     makeLiveScreen(scrL, 'store');
     makeLiveScreen(scrM, 'youtube');
     makeLiveScreen(scrR, 'stream');
@@ -3233,10 +3234,10 @@ window.initStudio = function(){
     if(monL) targets.push(monL); if(monM) targets.push(monM); if(monR) targets.push(monR);
     var hits = screenRay.intersectObjects(targets, false);
     if(!hits.length) return null;
-    var nm = hits[0].object.name || '';
-    if(nm === 'Screen_-0.64' || nm === 'Monitor_-0.64') return 'store';
-    if(nm === 'Screen_0.02' || nm === 'Monitor_0.02') return 'youtube';
-    if(nm === 'Screen_0.66' || nm === 'Monitor_0.66') return 'stream';
+    var hit = hits[0].object;
+    if(hit === scrL || hit === monL) return 'store';
+    if(hit === scrM || hit === monM) return 'youtube';
+    if(hit === scrR || hit === monR) return 'stream';
     return null;
   }
   canvas.addEventListener('pointerdown', function(e){ downX = e.clientX; downY = e.clientY; downT = performance.now(); });
