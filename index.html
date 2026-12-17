@@ -2093,11 +2093,40 @@ function bindAudio(el){
    (cleared on 'playing', with a timed backstop) guarantees the
    two paths can never both fire and skip a track. */
 var advancing = false;
+/* AUTO-PLAY RULE (Dec 17, 2026 — Luther): only the beats for sale
+   auto-play. A full song never auto-advances — when one ends the
+   music stops and waits for a tap. */
 function advance(){
   if(advancing) return;
+  var t = TRACKS[trackIdx];
+  if(t && t.full){ endOfQueue(); return; }
   advancing = true;
   setTimeout(function(){ advancing = false; }, 1500);
-  goNext();
+  goNextAuto();
+}
+function pickRandomStoreIdx(){
+  var store = [];
+  for(var i = 0; i < TRACKS.length; i++){ if(!TRACKS[i].full) store.push(i); }
+  if(store.length < 2) return trackIdx;
+  var n;
+  do { n = store[Math.floor(Math.random() * store.length)]; } while(n === trackIdx);
+  return n;
+}
+function goNextAuto(){
+  if(shuffleOn){
+    playHistory.push(trackIdx);
+    if(playHistory.length > 50) playHistory.shift();
+    loadTrack(pickRandomStoreIdx(), true);
+  } else {
+    var n = trackIdx + 1;
+    if(n < TRACKS.length && !TRACKS[n].full) loadTrack(n, true);
+    else endOfStore();
+  }
+}
+function endOfStore(){
+  audio.pause(); audio.currentTime = 0;
+  barSub.textContent = 'LuMar Beats \u00B7 that\u2019s the last beat for sale \u2014 tap a song to keep listening';
+  refreshCards();
 }
 function endOfQueue(){
   audio.pause(); audio.currentTime = 0;
@@ -2142,7 +2171,10 @@ function tryAutoplay(){
     var v = q.get('song');
     if(v !== null){ si = parseInt(v, 10); if(isNaN(si) || si < 0 || si >= TRACKS.length) si = -1; }
   }catch(e){}
-  loadTrack(si >= 0 ? si : 0, true);
+  var ti = si >= 0 ? si : 0;
+  /* AUTO-PLAY RULE: a shared link to a full song loads it ready but
+     paused — only a beat for sale starts on its own. */
+  loadTrack(ti, !TRACKS[ti].full);
   if(si >= 0){ var m = document.getElementById('music'); if(m) m.scrollIntoView(); }
 }
 tryAutoplay();
