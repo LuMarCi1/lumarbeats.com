@@ -274,6 +274,21 @@
   .beat-row .buybtn{flex:0 0 auto;background:var(--green);color:var(--green-ink);border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;white-space:nowrap}
   .beat-row .buybtn:hover{background:var(--green-deep);color:#fff}
   .pp-box.flash{outline:2px solid var(--green);outline-offset:3px}
+  /* ---------- checkout sheet (Dec 19) ----------
+     The buy panel is an overlay now, not a static block under the
+     store list: it takes zero space on the page when closed and
+     opens for the beat you tapped. Sits above the player bar
+     (.pbar is z-index 80). */
+  .sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:100}
+  .sheet-backdrop[hidden],.sheet-wrap[hidden]{display:none!important}
+  .sheet-wrap{position:fixed;inset:0;z-index:101;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-wrap .checkout{position:relative;width:min(640px,100%);max-height:calc(100dvh - 90px);overflow-y:auto;margin:0;border:1px solid #262626;border-radius:16px 16px 0 0;padding:18px;background:#101010}
+  .sheet-wrap #cfgName{padding-right:44px}
+  .sheet-close{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer;z-index:2}
+  @media (min-width:700px){
+    .sheet-wrap{align-items:center;padding:24px}
+    .sheet-wrap .checkout{border-radius:16px;max-height:calc(100dvh - 48px)}
+  }
   .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
   .step{border-top:3px solid var(--green);padding-top:12px}
   .step b{display:block;margin-bottom:5px}
@@ -594,7 +609,15 @@
 
     <div class="beat-list" id="beatList" role="list" aria-label="These instrumentals"></div>
 
-    <div class="checkout" id="checkout" style="margin-top:22px;border:1px solid #262626;border-radius:14px;padding:18px;background:#101010">
+  </section>
+
+  <!-- checkout sheet (Dec 19): the buy panel lives here as a fixed overlay,
+       hidden by default — it takes zero space on the page when closed. -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet-wrap" id="sheetWrap" hidden role="dialog" aria-modal="true" aria-labelledby="cfgName">
+    <div class="checkout" id="checkout">
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="Close checkout">×</button>
+
       <h3 id="cfgName">You’re Nothing Like No Other</h3>
       <div class="cfg-meta" id="cfgMeta">112 BPM · D minor · Romantic</div>
 <div class="lic-row" role="group" aria-label="Choose a license">
@@ -625,7 +648,7 @@
           <a class="btn btn-ghost" id="cfgExclMail" href="mailto:lumarbeats@gmail.com?subject=Exclusive%20inquiry">Email for Exclusive</a>
         </div>
     </div>
-  </section>
+  </div>
 
 
 
@@ -2246,10 +2269,7 @@ function selectBeat(i, scroll){
   refreshCfgBuy();
   refreshCards();
   if(scroll){
-    var co = document.getElementById('checkout');
-    if(co) co.scrollIntoView({behavior:'smooth', block:'nearest'});
-    var box = document.getElementById('ppBox');
-    if(box){ box.classList.add('flash'); setTimeout(function(){ box.classList.remove('flash'); }, 2200); }
+    openSheet();
   }
 }
 function refreshCfgBuy(){
@@ -2300,6 +2320,27 @@ BEATS.forEach(function(b, i){
   listEl.appendChild(row);
 });
 document.getElementById('quizStoreLink').addEventListener('click', function(){ if(quizBeat >= 0) selectBeat(quizBeat, true); });
+/* checkout sheet (Dec 19): the buy panel is an overlay — it opens for the
+   beat you tapped and takes no space on the page when closed. */
+function openSheet(){
+  var wrap = document.getElementById('sheetWrap');
+  var back = document.getElementById('sheetBackdrop');
+  if(wrap) wrap.hidden = false;
+  if(back) back.hidden = false;
+  document.body.style.overflow = 'hidden';
+  if(window.__ensurePayPal) window.__ensurePayPal();
+}
+function closeSheet(){
+  var wrap = document.getElementById('sheetWrap');
+  var back = document.getElementById('sheetBackdrop');
+  if(wrap) wrap.hidden = true;
+  if(back) back.hidden = true;
+  document.body.style.overflow = '';
+}
+document.getElementById('sheetClose').addEventListener('click', closeSheet);
+document.getElementById('sheetBackdrop').addEventListener('click', closeSheet);
+document.getElementById('sheetWrap').addEventListener('click', function(e){ if(e.target === this) closeSheet(); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
 selectBeat(0, false);
 </script>
 
@@ -2394,7 +2435,8 @@ selectBeat(0, false);
             delivery.innerHTML = html;
             delivery.hidden = false;
             if(msg) msg.textContent = '';
-            delivery.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            /* sheet stays open so the buyer can click the download links
+               (no scrollIntoView — the page sits behind the sheet). */
           });
         },
         onCancel: function(){
@@ -2410,13 +2452,23 @@ selectBeat(0, false);
       return false;
     }
   }
-  /* the SDK loads async — poll briefly, then fall back to Cash App */
-  var tries = 0;
-  var timer = setInterval(function(){
-    tries++;
-    if(window.paypal){ clearInterval(timer); renderPayPal(); }
-    else if(tries >= 40){ clearInterval(timer); if(fallback) fallback.hidden = false; }
-  }, 300);
+  /* Lazy render (Dec 19): PayPal Buttons mis-render in a hidden container,
+     so the button is NOT rendered at page load any more — it renders on
+     first sheet open, when the panel is visible. The SDK loads async, so
+     poll briefly from the open path, then fall back to Cash App. */
+  var rendered = false;
+  function ensurePayPal(){
+    if(rendered) return true;
+    if(window.paypal){ rendered = renderPayPal(); return rendered; }
+    var tries = 0;
+    var timer = setInterval(function(){
+      tries++;
+      if(window.paypal){ clearInterval(timer); rendered = renderPayPal(); }
+      else if(tries >= 40){ clearInterval(timer); if(fallback) fallback.hidden = false; }
+    }, 300);
+    return false;
+  }
+  window.__ensurePayPal = ensurePayPal;
 })();
 </script>
 
