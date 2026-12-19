@@ -2092,7 +2092,9 @@ function bindAudio(el){
 var advancing = false;
 /* AUTO-PLAY RULE (Dec 17, 2026 — Luther): only the beats for sale
    auto-play. A full song never auto-advances — when one ends the
-   music stops and waits for a tap. */
+   music stops and waits for a tap.
+   LOOP (Dec 19, 2026 — Luther): when the last beat for sale ends,
+   autoplay wraps to the first one and keeps going forever. */
 function advance(){
   if(advancing) return;
   var t = TRACKS[trackIdx];
@@ -2117,7 +2119,12 @@ function goNextAuto(){
   } else {
     var n = trackIdx + 1;
     if(n < TRACKS.length && !TRACKS[n].full) loadTrack(n, true);
-    else endOfStore();
+    /* LOOP (Dec 19, 2026 - Luther): the beats for sale loop back to
+       the first one and keep playing as long as the site is up.
+       Wrap to TRACKS[1], not TRACKS[0]: 0 is a duplicate of
+       BEATS[0], so 0 would play "You're Nothing Like No Other"
+       twice in a row. The loop is 1..14, 1..14, ... */
+    else loadTrack(1, true);
   }
 }
 function endOfStore(){
