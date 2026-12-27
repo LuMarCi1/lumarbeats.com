@@ -1812,7 +1812,14 @@ function preloadNext(){
   if(directMode || IS_TOUCH_DEVICE || IS_SMALL_SCREEN) return;
   var conn = navigator.connection;
   if(conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
-  var n = TRACKS[trackIdx + 1];
+  /* NEWEST FIRST: warm up the track that will actually play next —
+     for a beat that is the next-newest (one DOWN the store, wrapping
+     from the oldest to the newest); for a song it is the next one up. */
+  var ni = trackIdx + 1;
+  if(!TRACKS[trackIdx].full && trackIdx >= 1 && trackIdx <= BEATS.length){
+    ni = trackIdx - 1 >= 1 ? trackIdx - 1 : BEATS.length;
+  }
+  var n = TRACKS[ni];
   if(!n) return;
   if(!preloader){ preloader = new Audio(); preloader.preload = 'auto'; }
   var want = new URL(n.src, document.baseURI).href;
@@ -1968,11 +1975,27 @@ function pickRandomIdx(){
   do { n = Math.floor(Math.random() * TRACKS.length); } while(n === trackIdx);
   return n;
 }
+/* NEWEST FIRST (Dec 26, 2026 — Luther): the beats play newest-first,
+   so Next on a beat steps DOWN the store (toward the oldest) and wraps
+   from the oldest back to the newest; Prev steps back UP. Songs are
+   untouched — Next/Prev on a full song still step forward/back through
+   the queue, exactly as before. Shuffle is untouched. */
+function nextBeatIdx(){
+  var n = trackIdx - 1;
+  return n >= 1 ? n : BEATS.length;
+}
+function prevBeatIdx(){
+  var n = trackIdx + 1;
+  return n <= BEATS.length ? n : 1;
+}
+function isBeatIdx(i){ return i >= 0 && i <= BEATS.length && !TRACKS[i].full; }
 function goNext(){
   if(shuffleOn){
     playHistory.push(trackIdx);
     if(playHistory.length > 50) playHistory.shift();
     loadTrack(pickRandomIdx(), true);
+  } else if(isBeatIdx(trackIdx)){
+    loadTrack(nextBeatIdx(), true);
   } else {
     loadTrack(trackIdx + 1, true);
   }
@@ -1980,6 +2003,8 @@ function goNext(){
 function goPrev(){
   if(shuffleOn && playHistory.length){
     loadTrack(playHistory.pop(), true);
+  } else if(isBeatIdx(trackIdx)){
+    loadTrack(prevBeatIdx(), true);
   } else {
     loadTrack(trackIdx - 1, true);
   }
@@ -2064,8 +2089,9 @@ var advancing = false;
 /* AUTO-PLAY RULE (Dec 17, 2026 — Luther): only the beats for sale
    auto-play. A full song never auto-advances — when one ends the
    music stops and waits for a tap.
-   LOOP (Dec 19, 2026 — Luther): when the last beat for sale ends,
-   autoplay wraps to the first one and keeps going forever. */
+   LOOP (Dec 19, 2026 — Luther; newest-first Dec 26): when the oldest
+   beat for sale ends, autoplay wraps to the NEWEST one and keeps
+   going forever. */
 function advance(){
   if(advancing) return;
   var t = TRACKS[trackIdx];
@@ -2088,14 +2114,16 @@ function goNextAuto(){
     if(playHistory.length > 50) playHistory.shift();
     loadTrack(pickRandomStoreIdx(), true);
   } else {
-    var n = trackIdx + 1;
-    if(n < TRACKS.length && !TRACKS[n].full) loadTrack(n, true);
-    /* LOOP (Dec 19, 2026 - Luther): the beats for sale loop back to
-       the first one and keep playing as long as the site is up.
-       Wrap to TRACKS[1], not TRACKS[0]: 0 is a duplicate of
-       BEATS[0], so 0 would play "You're Nothing Like No Other"
-       twice in a row. The loop is 1..18, 1..18, ... */
-    else loadTrack(1, true);
+    /* NEWEST FIRST (Dec 26, 2026 — Luther): beats auto-advance DOWN
+       the store — after the newest comes the next-newest, down to the
+       oldest. LOOP: the oldest wraps back to the NEWEST and the beats
+       keep playing as long as the site is up. Never wrap to
+       TRACKS[0]: 0 is a duplicate of BEATS[0], so it would play
+       "You're Nothing Like No Other" twice in a row. The loop is
+       18..1, 18..1, ... */
+    var n = trackIdx - 1;
+    if(n >= 1 && !TRACKS[n].full) loadTrack(n, true);
+    else loadTrack(BEATS.length, true);
   }
 }
 function endOfStore(){
@@ -2129,8 +2157,8 @@ document.querySelectorAll('[data-progress]').forEach(function(p){
 sizeViz(); drawIdleEQ();
 
 /* v5 AUTOPLAY (Luther: "auntie start the music once the page loads"):
-   try to start track 0 ("You're Nothing Like No Other", the default
-   hero track) on load. Browsers block AUDIBLE autoplay before any
+   try to start the newest beat for sale (TRACKS[BEATS.length] —
+   Surge today) on load. Browsers block AUDIBLE autoplay before any
    user interaction, so on most phones this attempt WILL be refused -
    that is the browser's rule, not a bug. On refusal the existing
    chain applies (canplay retry -> noteTapAgain -> armTapResume) and
@@ -2154,7 +2182,10 @@ function tryAutoplay(){
       if(!isNaN(bi) && bi >= 0 && bi < BEATS.length){ beatFromLink = bi; si = bi + 1; }
     }
   }catch(e){}
-  var ti = si >= 0 ? si : 0;
+  /* NEWEST FIRST (Dec 26, 2026 — Luther): with no ?beat= or ?song=
+     link, the site starts on the newest beat for sale (TRACKS index
+     BEATS.length — Surge today), not the oldest. */
+  var ti = si >= 0 ? si : BEATS.length;
   /* AUTO-PLAY RULE: a shared link to a full song loads it ready but
      paused — only a beat for sale starts on its own. */
   loadTrack(ti, !TRACKS[ti].full);
@@ -2170,8 +2201,8 @@ function selectBeat(i, scroll){
   document.getElementById('cfgName').textContent = b.n;
   document.getElementById('cfgMeta').textContent = b.bpm + ' BPM · ' + b.key + ' · ' + b.moodLabel;
   document.getElementById('cfgExcl').hidden = !b.excl;
-  document.querySelectorAll('.beat-row').forEach(function(r, ri){
-    r.setAttribute('aria-current', ri === i ? 'true' : 'false');
+  document.querySelectorAll('.beat-row').forEach(function(r){
+    r.setAttribute('aria-current', +r.getAttribute('data-beat') === i ? 'true' : 'false');
   });
   refreshCfgBuy();
   refreshCards();
@@ -2202,14 +2233,21 @@ document.querySelectorAll('.lic').forEach(function(btn){
     refreshCfgBuy();
   });
 });
-/* the beat picker list — every row plays its preview in the bar */
+/* the beat picker list — every row plays its preview in the bar.
+   NEWEST FIRST (Dec 26, 2026 — Luther): the store lists the newest
+   beat at the top so the list matches the play order. BEATS itself
+   stays oldest-first — every row keeps its real BEATS index (i), so
+   ?beat=17 is still Surge, checkout follows the tapped beat, and the
+   share buttons keep their links. Only the display order flips. */
 var listEl = document.getElementById('beatList');
-BEATS.forEach(function(b, i){
+BEATS.slice().reverse().forEach(function(b, ri){
+  var i = BEATS.length - 1 - ri;
   var row = document.createElement('div');
   row.className = 'beat-row';
   row.setAttribute('role', 'listitem');
-  row.setAttribute('aria-current', i === 0 ? 'true' : 'false');
-  var num = (i + 1 < 10 ? '0' : '') + (i + 1);
+  row.setAttribute('data-beat', i);
+  row.setAttribute('aria-current', i === BEATS.length - 1 ? 'true' : 'false');
+  var num = (ri + 1 < 10 ? '0' : '') + (ri + 1);
   row.innerHTML =
     '<button type="button" class="pick" aria-label="Choose ' + b.n + ' — open its checkout">' +
       '<span class="num">' + num + '</span>' +
@@ -2255,7 +2293,9 @@ document.getElementById('sheetClose').addEventListener('click', closeSheet);
 document.getElementById('sheetBackdrop').addEventListener('click', closeSheet);
 document.getElementById('sheetWrap').addEventListener('click', function(e){ if(e.target === this) closeSheet(); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
-selectBeat(beatFromLink >= 0 ? beatFromLink : 0, false);
+/* NEWEST FIRST (Dec 26, 2026 — Luther): the checkout panel defaults
+   to the newest beat, matching the one the player starts on. */
+selectBeat(beatFromLink >= 0 ? beatFromLink : BEATS.length - 1, false);
 </script>
 
 <script src="https://www.paypal.com/sdk/js?client-id=BAAfzjHKvuwNv7pAcV3m5HQ3dAD_0z3B56g5dlNN-IRokEa6di07GyZ5FfLb6681TEUDerZ3g2OwDPimYk&currency=USD" async></script>
