@@ -329,6 +329,8 @@
   .share-menu{position:absolute;top:50px;right:10px;z-index:7;min-width:196px;background:#0b1220;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
   .share-menu button{display:block;width:100%;text-align:left;background:none;border:0;color:#eef5ee;font:inherit;font-size:.86rem;font-weight:600;padding:9px 10px;border-radius:8px;cursor:pointer}
   .share-menu button:hover{background:rgba(120,220,150,.12);color:var(--green)}
+  .beat-row .share-btn{position:static;flex:0 0 auto}
+  .beat-row .share-menu{position:fixed;top:auto;right:auto}
   .song .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px;flex:1}
   .song h3{margin:0;font-size:1.08rem}
   .song .mt{font-family:"JetBrains Mono",monospace;color:var(--muted);font-size:.78rem}
@@ -1890,11 +1892,15 @@ document.addEventListener('click', function(e){
   slot.hidden = false;
   b.style.display = 'none';
 });
-/* ---- Share menu on the six songs (Dec 1): the three dots open
-   copy / share / YouTube-link options. A shared link is
-   lumarbeats.com/?song=<n> - opening it loads that song in the
-   player and jumps to The Music. */
+/* ---- Share menus (Dec 1 songs, Dec 26 beats): the three dots open
+   share options. A song link is lumarbeats.com/?song=<n> - opening
+   it loads that song in the player and jumps to The Music. A beat
+   link is lumarbeats.com/?beat=<i> - it shares ONLY the 30-second
+   preview: opening it loads that beat's preview in the player and
+   jumps to the store. The full beat / lease audio is never linked
+   from a share path. */
 function songLink(pidx){ return location.origin + location.pathname + '?song=' + pidx; }
+function beatLink(i){ return location.origin + location.pathname + '?beat=' + i; }
 function copyText(t, done){
   function fallback(){ var ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); if(done) done(); }
   if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ if(done) done(); }, fallback); } else fallback();
@@ -1906,30 +1912,49 @@ document.addEventListener('click', function(e){
     var menu = sb.parentElement.querySelector('.share-menu');
     var wasOpen = menu && !menu.hidden;
     closeShareMenus();
-    if(menu && !wasOpen){ menu.hidden = false; sb.setAttribute('aria-expanded', 'true'); }
+    if(menu && !wasOpen){
+      menu.hidden = false; sb.setAttribute('aria-expanded', 'true');
+      /* beat menus are position:fixed (the beat list clips overflow),
+         so place this one by the button's viewport rect — below it
+         unless it would run off the bottom, then above it. */
+      if(sb.closest && sb.closest('.beat-row')){
+        var r = sb.getBoundingClientRect();
+        var mw = menu.offsetWidth, mh = menu.offsetHeight;
+        var top = r.bottom + 6;
+        if(top + mh > window.innerHeight) top = Math.max(8, r.top - mh - 6);
+        menu.style.top = top + 'px';
+        menu.style.left = Math.max(8, r.right - mw) + 'px';
+      }
+    }
     return;
   }
   var act = e.target.closest ? e.target.closest('.share-menu button') : null;
   if(act){
-    var card = act.closest('.song'); var btn = card ? card.querySelector('.share-btn') : null;
+    var card = act.closest('.song') || act.closest('.beat-row'); var btn = card ? card.querySelector('.share-btn') : null;
     if(btn){
       var pidx = btn.getAttribute('data-share');
       var nm = btn.getAttribute('data-name') || 'LuMar Beats';
-      var link = songLink(pidx);
+      var isBeat = card.classList.contains('beat-row');
+      var link = isBeat ? beatLink(pidx) : songLink(pidx);
+      var shareText = isBeat ? (nm + ' — 30-sec preview — LuMar Beats') : (nm + ' — LuMar Beats');
       var kind = act.getAttribute('data-act');
       var orig = act.textContent;
       if(kind === 'copy'){ copyText(link, function(){ act.textContent = 'Copied ✓'; setTimeout(function(){ act.textContent = orig; closeShareMenus(); }, 1500); }); }
       else if(kind === 'share'){
-        if(navigator.share){ navigator.share({ title: nm + ' — LuMar Beats', text: nm + ' — LuMar Beats', url: link }).catch(function(){}); closeShareMenus(); }
+        if(navigator.share){ navigator.share({ title: nm + ' — LuMar Beats', text: shareText, url: link }).catch(function(){}); closeShareMenus(); }
         else { copyText(link, function(){ act.textContent = 'Link copied ✓'; setTimeout(function(){ act.textContent = orig; closeShareMenus(); }, 1500); }); }
       }
       else if(kind === 'yt'){ copyText(btn.getAttribute('data-yt'), function(){ act.textContent = 'Copied ✓'; setTimeout(function(){ act.textContent = orig; closeShareMenus(); }, 1500); }); }
+      else if(kind === 'x'){ window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(link), '_blank', 'noopener'); closeShareMenus(); }
+      else if(kind === 'fb'){ window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link), '_blank', 'noopener'); closeShareMenus(); }
+      else if(kind === 'wa'){ window.open('https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + link), '_blank', 'noopener'); closeShareMenus(); }
     }
     return;
   }
   if(!e.target.closest || !e.target.closest('.share-menu')) closeShareMenus();
 });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeShareMenus(); });
+window.addEventListener('scroll', closeShareMenus, true);
 barPlayBtn.addEventListener('click', togglePlay);
 /* ---- shuffle: random next, history-backed previous ----
    Next picks a random track that is not the one playing, so
@@ -2112,6 +2137,7 @@ sizeViz(); drawIdleEQ();
    the bar says the music starts on the first tap. One attempt only,
    never loops, and the play-button state always shows what is
    actually happening. */
+var beatFromLink = -1;
 function tryAutoplay(){
   if(loaded || autoplayPending) return;
   autoplayPending = true;
@@ -2120,12 +2146,19 @@ function tryAutoplay(){
     var q = new URLSearchParams(location.search);
     var v = q.get('song');
     if(v !== null){ si = parseInt(v, 10); if(isNaN(si) || si < 0 || si >= TRACKS.length) si = -1; }
+    /* ?beat=<i> shares ONLY the 30-second preview: it loads that
+       beat's preview in the player and jumps to the store. */
+    var bv = q.get('beat');
+    if(bv !== null){
+      var bi = parseInt(bv, 10);
+      if(!isNaN(bi) && bi >= 0 && bi < BEATS.length){ beatFromLink = bi; si = bi + 1; }
+    }
   }catch(e){}
   var ti = si >= 0 ? si : 0;
   /* AUTO-PLAY RULE: a shared link to a full song loads it ready but
      paused — only a beat for sale starts on its own. */
   loadTrack(ti, !TRACKS[ti].full);
-  if(si >= 0){ var m = document.getElementById('music'); if(m) m.scrollIntoView(); }
+  if(si >= 0){ var m = document.getElementById(beatFromLink >= 0 ? 'store' : 'music'); if(m) m.scrollIntoView(); }
 }
 tryAutoplay();
 
@@ -2185,7 +2218,15 @@ BEATS.forEach(function(b, i){
       (b.excl ? '<span class="tag hot rowtag">Exclusive $370</span>' : '') +
     '</button>' +
     '<button type="button" class="buybtn" aria-label="Buy ' + b.n + ' \u2014 $10 lease">Buy \u00B7 $10</button>' +
-    '<button type="button" class="playbtn sm" data-pidx="' + (i + 1) + '" aria-label="Play preview of ' + b.n + '">\u25B6</button>';
+    '<button type="button" class="playbtn sm" data-pidx="' + (i + 1) + '" aria-label="Play preview of ' + b.n + '">\u25B6</button>' +
+    '<button type="button" class="share-btn" data-share="' + i + '" data-name="' + b.n + '" aria-label="Share options for ' + b.n + '" aria-haspopup="true" aria-expanded="false">\u22EE</button>' +
+    '<div class="share-menu" hidden>' +
+      '<button type="button" data-act="share">Share\u2026</button>' +
+      '<button type="button" data-act="copy">Copy preview link</button>' +
+      '<button type="button" data-act="x">Share on X</button>' +
+      '<button type="button" data-act="fb">Share on Facebook</button>' +
+      '<button type="button" data-act="wa">Share on WhatsApp</button>' +
+    '</div>';
   row.querySelector('.pick').addEventListener('click', function(){ selectBeat(i, true); });
   row.querySelector('.buybtn').addEventListener('click', function(){
     selectBeat(i, true);
@@ -2214,7 +2255,7 @@ document.getElementById('sheetClose').addEventListener('click', closeSheet);
 document.getElementById('sheetBackdrop').addEventListener('click', closeSheet);
 document.getElementById('sheetWrap').addEventListener('click', function(e){ if(e.target === this) closeSheet(); });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSheet(); });
-selectBeat(0, false);
+selectBeat(beatFromLink >= 0 ? beatFromLink : 0, false);
 </script>
 
 <script src="https://www.paypal.com/sdk/js?client-id=BAAfzjHKvuwNv7pAcV3m5HQ3dAD_0z3B56g5dlNN-IRokEa6di07GyZ5FfLb6681TEUDerZ3g2OwDPimYk&currency=USD" async></script>
