@@ -554,7 +554,7 @@
   <div class="drop-stage">
     <div class="drop-marker" aria-hidden="true"><span class="dm-num">01</span><span class="dm-name">The Drop</span></div>
     <h1 class="sr-only">LuMar Beats</h1>
-    <canvas id="studio3d" aria-label="LuMar's studio in 3D — his Maschine MK3 and MIDI keyboard on the desk, three monitors, the big wooden LuMAR BEATS sign and his PS5. Drag to look around — tap a screen to go there."></canvas>
+    <canvas id="studio3d" aria-label="LuMar's studio in 3D — his Maschine MK3 and MIDI keyboard on the desk, three monitors, the big wooden LuMAR BEATS sign and his PS5. Drag to look around."></canvas>
     <div class="drop-shade" aria-hidden="true"></div>
     <img class="drop-fallback" id="dropFallback" src="assets/hero-still.jpg" alt="LuMar's studio — the big wooden LuMAR BEATS sign over three monitors, Maschine and keys under purple and blue light" />
     <img class="drop-logo" src="assets/lumar-logo-hero.png" alt="LuMar Beats — green graffiti logo" width="420" height="420" />
@@ -565,7 +565,7 @@
       <a class="btn btn-green" href="#store">Shop beats — from $10</a>
       <a class="btn btn-ghost" href="#store">Find your beat</a>
     </div>
-    <div class="scroll-cue"><span class="cue-drag">Drag to look around &middot; tap a screen to go there &middot; </span>scroll — the journey starts</div>
+    <div class="scroll-cue"><span class="cue-drag">Drag to look around &middot; </span>scroll — the journey starts</div>
   </div>
 </section>
 
@@ -1036,43 +1036,6 @@
         </div>
       </div>
 
-      <div class="era">
-        <div class="era-head"><span class="era-n">ERA 04</span><h3>LuMar Beats</h3><span class="era-note">Back to LuMar Beats · today</span></div>
-        <div class="release-grid">
-          <article class="release">
-            <div class="release-stage"><img src="assets/cover-nothing.jpg" alt="Cover art for You're Nothing Like No Other — romantic artwork with green accents and the LuMar Beats logo" loading="lazy" decoding="async"></div>
-            <div class="body">
-              <div class="tagrow"><span class="tag hot">New single</span><span class="tag">30-sec preview</span><span class="tag">Listen only</span></div>
-              <h3>You're Nothing Like No Other</h3>
-              <p>A love song, plain and simple — written about a girl like no other. The latest LuMar Beats single, out now — and as one of these instrumentals for sale, it plays here as a 30-second preview, same as in the store.</p>
-              <div class="playrow" data-player>
-                <button type="button" class="playbtn" data-pidx="0" aria-label="Play the 30-second preview of You're Nothing Like No Other">▶</button>
-                <div class="trackmeta">
-                  <div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div>
-                  <div class="progress" data-progress><i></i></div>
-                  <div class="t"><span data-time>0:00</span> · 30-sec preview</div>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="release">
-            <div class="release-stage"><img src="assets/cover-newmoney.jpg" alt="Cover art for New Money by LuMar Beats" loading="lazy" decoding="async"></div>
-            <div class="body">
-              <div class="tagrow"><span class="tag">Single</span><span class="tag">Featured</span><span class="tag">Listen only</span></div>
-              <h3>New Money</h3>
-              <p>The flagship hard beat — the one leading the sync pitches and the next run of drops. Built to knock in the car and in the club. Hear the 30-second preview right here; the full beat is in the store.</p>
-              <div class="playrow" data-player>
-                <button type="button" class="playbtn" data-pidx="4" aria-label="Play the 30-second preview of New Money">▶</button>
-                <div class="trackmeta">
-                  <div class="wave" aria-hidden="true"><i style="height:40%"></i><i style="height:70%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:85%"></i><i style="height:45%"></i><i style="height:75%"></i><i style="height:60%"></i><i style="height:95%"></i><i style="height:50%"></i><i style="height:80%"></i><i style="height:65%"></i></div>
-                  <div class="progress" data-progress><i></i></div>
-                  <div class="t"><span data-time>0:00</span> · 30-sec preview</div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
     </div>
 
     <div class="socials" aria-label="LuMar Beats on social media">
@@ -2760,7 +2723,7 @@ window.initStudio = function(){
   var coatMats = {}; /* CINEMATIC clear coat cache, by material name (Dec 28) */
   var tintTargets = []; /* {mat, base, band, gain} — the model's white surfaces (wall sheets, sign, PS5 plates, white keys) that LIGHT UP with their band of the EQ */
   var lilHead = null, lilBody = null, lilBase = null; /* little Luther, wired to bob below */
-  var scrL = null, scrM = null, scrR = null, monL = null, monM = null, monR = null; /* the three monitors — live screens, click doors (Dec 17 revamp) */
+  var scrL = null, scrM = null, scrR = null, monL = null, monM = null, monR = null; /* the three monitors — static wallpaper screens (Dec 28, Luther) */
   var screenMeshes = [], monitorMeshes = []; /* collected by prefix — GLTF mangles dotted names (Screen_-0.64 -> Screen_-064) */
   var shirtBack = null; /* the 'GET YOU ONE' back-print mesh (v10 model), refitted onto the warped shirt below */
   var headPivot = null, lilBodyRest = null; /* the neck pivot the head is reparented onto, and the body's locked rest transform */
@@ -2981,7 +2944,7 @@ window.initStudio = function(){
         if(mat.metalness !== undefined) mat.metalness = rm.m;
       }
     });
-    try{ setupLiveScreens(); }catch(e){}
+    try{ setupWallpaperScreens(); }catch(e){}
     /* The hoodie warp is RETIRED (realism round, Nov 19): the new
        body in studio12.glb is authored with its final shape — a
        barrelled torso, rounded shoulders, arms and hands — so there
@@ -3076,7 +3039,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'Tap a screen to go there — drag to look around, let go and it eases back to center \u00B7 build 20261228-1 · 6d50ece \u00B7 ';
+    if(cue) cue.textContent = 'Drag to look around, let go and it eases back to center \u00B7 build 20261228-1 · 6d50ece \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
@@ -3089,8 +3052,10 @@ window.initStudio = function(){
      mechanism is GONE — no auto-tour, no cuts, no drift, no
      breathe, no push-in, no resume, no sway, no scroll dolly.
      The camera has ONE home and it never moves on its own:
-       HERO — az 0, pol 1.47, radiusBase 5.8, fov 58, target
+       HERO — az 0, pol 1.47, radiusBase 5.2, fov 55, target
        (0, 1.78, 0.105): the big green LuMar Beats logo itself
+       (Dec 28 — Luther: zoom in a bit, no dead space at the edges;
+       radiusBase was 5.8, fov 58)
        (SignLogo node, planks y 1.36–2.20) dead center, and Lil
        LuMar both in frame, wide, never past him. (Nov 21 —
        Luther: "maybe its looking at that little logo on the
@@ -3114,7 +3079,7 @@ window.initStudio = function(){
   var HERO_AZ = 0, HERO_POL = 1.47;
   var DRAG_AZ = 0.35; /* drag clamp — wider look-around (Luther, Nov 20: "real tight to move"); headless sweeps show the logo stays in frame with margin and Lil LuMar stays visible at ±0.35 */
   var target = new THREE.Vector3(0, 1.78, 0.105);
-  var az = HERO_AZ, pol = HERO_POL, radiusBase = 5.8;
+  var az = HERO_AZ, pol = HERO_POL, radiusBase = 5.2;
   var azT = az, polT = pol;
   /* AUTO-ROTATE (Luther, Dec 1, 2026): slow b-roll orbit while a
      track plays. ORBIT_AMP 0.35 rad ≈ 20° — inside the drag
@@ -3298,122 +3263,59 @@ window.initStudio = function(){
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
 
-  /* ---------- LIVE SCREENS + CLICK DOORS (Dec 17, 2026 — revamp, idea B) ----------
-     The three monitors are the front doors of the site. Each screen runs a
-     live canvas texture — left cycles the beats for sale, middle is LuMar On
-     The Track, right is the streaming stores — and a tap on a screen (not a
-     drag) opens its door. If any of this fails, the baked screens stay and
-     the room still renders. */
-  var liveScreens = [];
-  var liveByKind = {};
-  var beatCycle = 0;
-  function drawScreenCard(rec, top, title, lines, foot){
-    var ctx = rec.ctx, W = 512, H = 288;
-    ctx.fillStyle = '#0a120b'; ctx.fillRect(0, 0, W, H);
-    ctx.strokeStyle = '#2bff6e'; ctx.lineWidth = 6; ctx.strokeRect(10, 10, W - 20, H - 20);
-    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    ctx.fillStyle = '#2bff6e'; ctx.font = 'bold 25px Arial';
-    ctx.fillText(top, 30, 54);
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 42px Arial';
-    var words = String(title).split(' '), line = '', y = 116;
-    for(var wi = 0; wi < words.length; wi++){
-      var test = line ? line + ' ' + words[wi] : words[wi];
-      if(ctx.measureText(test).width > 452 && line){ ctx.fillText(line, 30, y); line = words[wi]; y += 48; }
-      else line = test;
-    }
-    if(line) ctx.fillText(line, 30, y);
-    ctx.fillStyle = '#b8d8bf'; ctx.font = '26px Arial';
-    var ly = y + 44;
-    for(var li = 0; li < lines.length; li++){ ctx.fillText(lines[li], 30, ly); ly += 34; }
-    ctx.fillStyle = '#2bff6e'; ctx.font = 'bold 25px Arial';
-    ctx.fillText(foot, 30, H - 28);
-    rec.tex.needsUpdate = true;
+  /* ---------- STATIC WALLPAPER SCREENS (Dec 28, 2026 — Luther) ----------
+     The three monitors are wallpaper now — no clicking, no doors.
+     Left = black-and-white LuMar logo, middle = the new desktop
+     wallpaper, right = Be That. Each image is fitted to its
+     monitor WITHOUT cropping any text: it is always contained,
+     never cover-cropped, and the letterbox samples the image's
+     own edge colour (ClampToEdge), so the white logo bars read
+     white and the black Be That bars read black. If an image
+     fails to load, the baked screen stays and the room still
+     renders. */
+  function fitWallpaper(mesh, url){
+    if(!mesh || !mesh.material || !window.THREE || !THREE.TextureLoader) return;
+    new THREE.TextureLoader().load(url, function(tex){
+      try{ tex.colorSpace = THREE.SRGBColorSpace; }catch(e){}
+      try{ tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
+      try{ tex.wrapS = THREE.ClampToEdgeWrapping; tex.wrapT = THREE.ClampToEdgeWrapping; }catch(e){}
+      var img = tex.image;
+      if(img && img.width && img.height && mesh.geometry){
+        /* screen aspect from the geometry's own box — take the
+           two largest extents (a screen is a flat plane, one
+           extent is ~zero), so tilt or orientation in the model
+           cannot fool the fit */
+        var g = mesh.geometry;
+        if(!g.boundingBox && g.computeBoundingBox) g.computeBoundingBox();
+        var bb = g.boundingBox;
+        if(bb){
+          var ex = [bb.max.x - bb.min.x, bb.max.y - bb.min.y, bb.max.z - bb.min.z].sort(function(a, b){ return b - a; });
+          var meshAspect = ex[0] / Math.max(ex[1], 0.0001);
+          var imgAspect = img.width / img.height;
+          var rx = 1, ry = 1, ox = 0, oy = 0;
+          if(imgAspect > meshAspect){ ry = meshAspect / imgAspect; oy = (1 - ry) / 2; }
+          else if(imgAspect < meshAspect){ rx = imgAspect / meshAspect; ox = (1 - rx) / 2; }
+          tex.repeat.set(rx, ry); tex.offset.set(ox, oy);
+        }
+      }
+      var mat = mesh.material.clone();
+      mat.map = tex; mat.emissiveMap = tex;
+      mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 1.1;
+      if(mat.color) mat.color.setRGB(1, 1, 1);
+      mat.needsUpdate = true;
+      mesh.material = mat;
+    });
   }
-  function drawBeatScreen(i){
-    var rec = liveByKind.store; if(!rec) return;
-    var b = (typeof BEATS !== 'undefined' && BEATS[i]) ? BEATS[i] : null;
-    if(!b){ drawScreenCard(rec, 'BEAT STORE', 'Fresh beats', ['$10 · $35 · $370'], 'TAP TO SHOP'); return; }
-    drawScreenCard(rec, 'BEAT STORE', b.n, [b.bpm + ' BPM · ' + b.key + ' · ' + b.moodLabel, '$10 Non-Exclusive · $35 Unlimited'], 'TAP TO SHOP');
-  }
-  function drawAllScreens(){
-    drawBeatScreen(beatCycle);
-    if(liveByKind.youtube) drawScreenCard(liveByKind.youtube, 'LUMAR ON THE TRACK', 'Latest Shorts', ['New Shorts on YouTube', '@Lumarbeats'], 'TAP TO WATCH');
-    if(liveByKind.stream) drawScreenCard(liveByKind.stream, 'STREAMING', 'Everywhere', ['Spotify · Apple Music', 'All the music, all the eras'], 'TAP TO LISTEN');
-  }
-  function makeLiveScreen(mesh, kind){
-    if(!mesh || !mesh.material) return null;
-    var canvas = document.createElement('canvas'); canvas.width = 512; canvas.height = 288;
-    var ctx = canvas.getContext('2d');
-    var tex = new THREE.CanvasTexture(canvas);
-    try{ tex.colorSpace = THREE.SRGBColorSpace; }catch(e){}
-    try{ tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
-    var mat = mesh.material.clone();
-    mat.map = tex; mat.emissiveMap = tex;
-    mat.emissive = new THREE.Color(0xffffff); mat.emissiveIntensity = 1.1;
-    mat.needsUpdate = true;
-    mesh.material = mat;
-    var rec = { mesh: mesh, kind: kind, ctx: ctx, tex: tex };
-    liveScreens.push(rec); liveByKind[kind] = rec;
-    return rec;
-  }
-  function setupLiveScreens(){
-    if(!window.THREE || !THREE.CanvasTexture) return;
+  function setupWallpaperScreens(){
+    if(!window.THREE || !THREE.TextureLoader) return;
     screenMeshes.sort(function(a, b){ return a.position.x - b.position.x; });
     monitorMeshes.sort(function(a, b){ return a.position.x - b.position.x; });
     scrL = screenMeshes[0] || null; scrM = screenMeshes[1] || null; scrR = screenMeshes[2] || null;
     monL = monitorMeshes[0] || null; monM = monitorMeshes[1] || null; monR = monitorMeshes[2] || null;
-    makeLiveScreen(scrL, 'store');
-    makeLiveScreen(scrM, 'youtube');
-    makeLiveScreen(scrR, 'stream');
-    if(!liveScreens.length) return;
-    drawAllScreens();
-    setInterval(function(){
-      if(document.hidden || !liveByKind.store) return;
-      if(typeof BEATS === 'undefined' || !BEATS.length) return;
-      beatCycle = (beatCycle + 1) % BEATS.length;
-      drawBeatScreen(beatCycle);
-    }, 4000);
+    fitWallpaper(scrL, 'assets/screen-left.png');
+    fitWallpaper(scrM, 'assets/screen-middle.jpg');
+    fitWallpaper(scrR, 'assets/screen-right.png');
   }
-
-  /* ---------- CLICK A SCREEN, GO THERE (Dec 17, 2026 — revamp) ----------
-     A tap (not a drag) on a monitor opens its door. Left = beat store,
-     middle = LuMar On The Track on YouTube, right = streaming. Hovering
-     a screen shows the pointer so people know it is tappable. */
-  var downX = 0, downY = 0, downT = 0;
-  var screenRay = new THREE.Raycaster();
-  function screenAt(e){
-    if(!scrL && !scrM && !scrR) return null;
-    var r = canvas.getBoundingClientRect();
-    var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-    var ny = -((e.clientY - r.top) / r.height) * 2 + 1;
-    screenRay.setFromCamera({ x: nx, y: ny }, camera);
-    var targets = [];
-    if(scrL) targets.push(scrL); if(scrM) targets.push(scrM); if(scrR) targets.push(scrR);
-    if(monL) targets.push(monL); if(monM) targets.push(monM); if(monR) targets.push(monR);
-    var hits = screenRay.intersectObjects(targets, false);
-    if(!hits.length) return null;
-    var hit = hits[0].object;
-    if(hit === scrL || hit === monL) return 'store';
-    if(hit === scrM || hit === monM) return 'youtube';
-    if(hit === scrR || hit === monR) return 'stream';
-    return null;
-  }
-  canvas.addEventListener('pointerdown', function(e){ downX = e.clientX; downY = e.clientY; downT = performance.now(); });
-  canvas.addEventListener('pointerup', function(e){
-    if(Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
-    if(performance.now() - downT > 600) return;
-    var where = null;
-    try{ where = screenAt(e); }catch(err){ where = null; }
-    if(where === 'store'){ var s = document.getElementById('store'); if(s) s.scrollIntoView({ behavior: 'smooth' }); }
-    else if(where === 'youtube'){ window.open('https://www.youtube.com/@Lumarbeats', '_blank', 'noopener'); }
-    else if(where === 'stream'){ var m = document.getElementById('music'); if(m) m.scrollIntoView({ behavior: 'smooth' }); }
-  });
-  canvas.addEventListener('pointermove', function(e){
-    if(dragging) return;
-    var where = null;
-    try{ where = screenAt(e); }catch(err){ where = null; }
-    canvas.style.cursor = where ? 'pointer' : '';
-  });
 
   function size(){
     var w = canvas.clientWidth || drop.clientWidth || 300;
@@ -3425,10 +3327,13 @@ window.initStudio = function(){
        NEVER PAST LIL LUMAR (Luther, Nov 19, 1:43 PM): the dolly
        is pulled back at every aspect and the lens widened a
        touch, so the camera never reads as zoomed in. */
-    if(camera.aspect > 2){ camera.fov = 38; radiusBase = 5.3; } /* banner: Dec 1 (Luther) zoom in more — tighter lens, closer dolly; the 97% dolly floor still holds */
-    else if(camera.aspect < 0.8){ camera.fov = 72; radiusBase = 7.0; }
-    else if(camera.aspect < 1.25){ camera.fov = 64; radiusBase = 6.6; }
-    else { camera.fov = 58; radiusBase = 5.8; }
+    /* Dec 28 (Luther): zoom in a bit — the room must fill the frame,
+       no dead space at the edges. radiusBase -10% and fov -3deg in
+       every branch; the 97% dolly floor still holds. */
+    if(camera.aspect > 2){ camera.fov = 35; radiusBase = 4.8; } /* banner */
+    else if(camera.aspect < 0.8){ camera.fov = 69; radiusBase = 6.3; }
+    else if(camera.aspect < 1.25){ camera.fov = 61; radiusBase = 5.9; }
+    else { camera.fov = 55; radiusBase = 5.2; }
     camera.updateProjectionMatrix();
   }
   size();
