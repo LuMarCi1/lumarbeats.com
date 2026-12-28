@@ -3277,6 +3277,20 @@ window.initStudio = function(){
     if(!mesh || !mesh.material || !window.THREE || !THREE.TextureLoader) return;
     new THREE.TextureLoader().load(url, function(tex){
       try{ tex.colorSpace = THREE.SRGBColorSpace; }catch(e){}
+      /* Dec 28 mirror fix (Luther: "the screen are showing the logos
+         backwaqres"): the screens render UPSIDE-DOWN, not mirrored.
+         Proved by the ABCD diagnostic (A upside-down, order A-B-C-D,
+         arrow pointing right) and the face-UV probe (u increases
+         left-to-right 4/4 — horizontal was already correct). The
+         screen meshes carry glTF UVs (v=0 is the TOP of the image)
+         but a plain three.js texture defaults to flipY=true (v=0 is
+         the BOTTOM). GLTFLoader sets flipY=false on the textures it
+         loads for exactly this reason — do the same here. The Dec 17
+         canvas cards had the same upside-down bug (small dark text,
+         nobody caught it). A horizontal repeat.x=-1 flip was tried
+         first and proven wrong by the L/R diagnostic — it is NOT
+         used. */
+      tex.flipY = false;
       try{ tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
       try{ tex.wrapS = THREE.ClampToEdgeWrapping; tex.wrapT = THREE.ClampToEdgeWrapping; }catch(e){}
       var img = tex.image;
