@@ -1093,7 +1093,7 @@
     <nav aria-label="Footer"><a href="#store">Beats from $10</a><a href="#music">Music</a><a href="#eras">Eras</a><a href="#shop">Merch</a></nav>
     <span style="margin-left:auto">Beats direct: Cash App <b>$27lumar</b> · <a href="mailto:lumarbeats@gmail.com">lumarbeats@gmail.com</a> · lumarbeats.com</span>
   </div>
-  <div class="wrap"><span class="build-stamp">build 20261227-2 · e829454</span></div>
+  <div class="wrap"><span class="build-stamp">build 20261228-1 · e829454</span></div>
 </footer>
 
 <!-- ============ SITE-WIDE PLAYER + REAL EQ VISUALIZER ============ -->
@@ -2586,6 +2586,16 @@ window.initStudio = function(){
   }
   var camera = new THREE.PerspectiveCamera(46, 1.6, 0.05, 40);
 
+  /* CINEMATIC bloom — TRIED AND REMOVED (Dec 28, 2026): the real
+     UnrealBloomPass was in, four strengths tested headless
+     (0.5 / 0.35 / 0.22 / 0.1). Every one fogged the dark room —
+     even 0.1 lifted sign-area bright pixels 3.5% -> 11.1% — and
+     an isolation render proved the wash was the bloom alone.
+     The room is dark with a few ultra-bright sources; bloom
+     belongs to a neon city, not this room. Do not re-add it
+     without a headless A/B against the base. The rim light,
+     clear coat, desk gloss and god-ray shafts below stay. */
+
   /* ---------- lights: the purple/blue wash (the GLB ships none) ----------
      Luther asked for the room darker still — every source is
      pulled down again (dimmer ambient and key, a moodier wash,
@@ -2621,6 +2631,15 @@ window.initStudio = function(){
   /* soft ceiling fill — light only, no fixture: the ring light
      that used to hang here is gone for good */
   var pCeil = new THREE.PointLight(0xafc4ff, 1.5, 6, 1.9); pCeil.position.set(0, 2.4, 1.6); scene.add(pCeil); pCeil.castShadow = false; pCeil.shadow.mapSize.set(512, 512); pCeil.shadow.radius = 4; pCeil.shadow.bias = -0.002;
+  /* CINEMATIC hard-surface rim (Dec 28): a cool light from up-left
+     behind the room carves the edges of the gear — the PS5 plates,
+     the monitor shells, the Maschine knobs — so the hard-surface
+     detail the model already has (vents, grilles, panel gaps)
+     actually reads in the dark room. No shadows on this one: it
+     is a rim only, one more light in the shader, near-free. */
+  var rim = new THREE.DirectionalLight(0xbfd4ff, 0.55);
+  rim.position.set(-2.5, 3.0, -1.2); scene.add(rim);
+  rim.target.position.set(0, 1.0, 0.6); scene.add(rim.target);
   /* the EQ's own light: dark while the room is silent, it takes
      the visualizer's color and throws it back into the room in
      proportion to the level while a track plays, so the wall
@@ -2689,8 +2708,56 @@ window.initStudio = function(){
     }
   })();
 
+  /* ---------- CINEMATIC god rays (Dec 28 — the six techniques) ----------
+     Two soft light shafts falling from the left and right monitors
+     onto the desk — the video's "god rays from the headlights",
+     adapted to the room's real light sources (the screens are the
+     bright things in a dark room). Cheap by design: two static
+     additive planes with a canvas gradient texture, no volumetric
+     pass, no extra render. Opacity breathes with the bass in the
+     loop below (0.05 silent, up to ~0.14 while a track plays).
+     The center monitor gets no shaft — it would cross little
+     Luther where he stands at the keys. */
+  var shaftMats = [];
+  (function(){
+    function shaftTexture(){
+      var c = document.createElement('canvas'); c.width = 64; c.height = 256;
+      var x = c.getContext('2d');
+      var g = x.createLinearGradient(0, 0, 0, 256);
+      g.addColorStop(0, 'rgba(255,255,255,0.9)');
+      g.addColorStop(0.5, 'rgba(255,255,255,0.3)');
+      g.addColorStop(1, 'rgba(255,255,255,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 64, 256);
+      /* soften the left/right edges so the shaft has no hard sides */
+      x.globalCompositeOperation = 'destination-in';
+      var h = x.createLinearGradient(0, 0, 64, 0);
+      h.addColorStop(0, 'rgba(0,0,0,0)');
+      h.addColorStop(0.25, 'rgba(0,0,0,1)');
+      h.addColorStop(0.75, 'rgba(0,0,0,1)');
+      h.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = h; x.fillRect(0, 0, 64, 256);
+      return new THREE.CanvasTexture(c);
+    }
+    var tex = shaftTexture();
+    [-0.64, 0.66].forEach(function(sx){
+      var m = new THREE.MeshBasicMaterial({
+        map: tex, color: 0xdfeaff, transparent: true, opacity: 0.05,
+        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      });
+      var q = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 1.0), m);
+      /* top edge up inside the monitor's glow, bottom edge down
+         onto the desk front — a long diagonal fall. */
+      q.position.set(sx, 0.9, 0.85);
+      q.rotation.x = -1.0;
+      q.renderOrder = 10;
+      scene.add(q);
+      shaftMats.push(m);
+    });
+  })();
+
   /* ---------- the Blender model ---------- */
   var padMats = [];
+  var coatMats = {}; /* CINEMATIC clear coat cache, by material name (Dec 28) */
   var tintTargets = []; /* {mat, base, band, gain} — the model's white surfaces (wall sheets, sign, PS5 plates, white keys) that LIGHT UP with their band of the EQ */
   var lilHead = null, lilBody = null, lilBase = null; /* little Luther, wired to bob below */
   var scrL = null, scrM = null, scrR = null, monL = null, monM = null, monR = null; /* the three monitors — live screens, click doors (Dec 17 revamp) */
@@ -2733,6 +2800,32 @@ window.initStudio = function(){
         var mm = mats[ami]; if(!mm) continue;
         for(var mk in mm){ if(mm[mk] && mm[mk].isTexture){ mm[mk].anisotropy = maxAniso; mm[mk].needsUpdate = true; } }
       }
+      /* ---- CINEMATIC clear coat (Dec 28 — the six techniques) ----
+         The PS5's white plates and black core get a real two-layer
+         clear coat: MeshPhysicalMaterial with clearcoat 1, the
+         video's "two layers of paint just like a real one".
+         Cached by material name so the shared plates share one
+         coat. Runs BEFORE the tint collection below, so the bass
+         glow still drives the coated material — pm.name is carried
+         over, or the tint match on 'PS5White' would never fire.
+         (The old realism-pass comment says MeshStandardMaterial
+         cannot render a coat — hence a material swap, not a
+         property tweak.) */
+      var cm = o.material;
+      if(cm && !Array.isArray(cm) && cm.name && (cm.name === 'PS5White' || cm.name === 'PS5Black') && THREE.MeshPhysicalMaterial){
+        if(!coatMats[cm.name]){
+          var pm = new THREE.MeshPhysicalMaterial();
+          pm.name = cm.name;
+          if(pm.color && cm.color) pm.color.copy(cm.color);
+          if(cm.roughness !== undefined) pm.roughness = cm.roughness;
+          if(cm.metalness !== undefined) pm.metalness = cm.metalness;
+          pm.clearcoat = 1;
+          pm.clearcoatRoughness = cm.name === 'PS5White' ? 0.1 : 0.16;
+          pm.envMapIntensity = 0.8;
+          coatMats[cm.name] = pm;
+        }
+        o.material = coatMats[cm.name];
+      }
       /* ---- the walls stay DARK, playing or not ----
          Luther's standing rule: studio walls black / dark, no
          white — the model's Plaster texture is a pale blue-grey
@@ -2766,6 +2859,23 @@ window.initStudio = function(){
         if(sm.name === 'BlackPlastic'){ seenSpk[sm.name] = true; sm.color.setRGB(0.035, 0.035, 0.046); sm.roughness = 0.45; }
         if(sm.name === 'HoodieGreen'){ seenSpk[sm.name] = true; sm.color.setRGB(0.03, 0.20, 0.07); sm.roughness = 0.95; }
       }
+      /* ---- CINEMATIC desk gloss + hard-surface highlights (Dec 28) ----
+         Planar reflections, cheap: a true Reflector pass would
+         re-render all 258 meshes every frame (the Nov 22 note:
+         31 shadow passes already made 3s frames), so the desk
+         gets its mirror from a polished material instead — the
+         desk top + mat get their own clone of BlackPlastic at
+         roughness 0.16 with a strong env response, so the
+         screens' light pools on it as a sheen. GreyMetal and
+         SpeakerDome pick up envMapIntensity so their edges
+         catch crisp highlights — the hard-surface read. */
+      if(nm === 'GamingDeskTop' || nm === 'DeskMat'){
+        var dm = o.material.clone();
+        dm.roughness = 0.16; dm.metalness = 0.05; dm.envMapIntensity = 1.5;
+        o.material = dm;
+      }
+      if(sm && sm.name === 'GreyMetal'){ sm.envMapIntensity = 0.9; }
+      if(sm && sm.name === 'SpeakerDome'){ sm.envMapIntensity = 0.8; }
       /* each monitor's power LED actually glows — the little
          green dot every powered studio speaker has */
       if(/Speaker[LR]_led$/.test(nm) && o.material){
@@ -2966,7 +3076,7 @@ window.initStudio = function(){
     if(f && !glLost) f.style.display = 'none';
     if(!glLost) canvas.style.display = 'block';
     var cue = document.querySelector('.cue-drag');
-    if(cue) cue.textContent = 'Tap a screen to go there — drag to look around, let go and it eases back to center \u00B7 build 20261227-2 · e829454 \u00B7 ';
+    if(cue) cue.textContent = 'Tap a screen to go there — drag to look around, let go and it eases back to center \u00B7 build 20261228-1 · e829454 \u00B7 ';
   }, undefined, function(){ showFallback(); });
 
   /* ---------- camera rig: FIXED HERO + drag-only, rebuilt from scratch ----------
@@ -3597,6 +3707,11 @@ window.initStudio = function(){
         }
         eqGlow.intensity = 0;
       }
+      /* CINEMATIC god rays (Dec 28): the screen shafts breathe with
+         the bass — a faint haze when silent, brighter while a track
+         plays. Opacity only; the shafts are static geometry. */
+      var shaftO = (playing && !REDUCED) ? 0.05 + (window.__eqBass || 0) * 0.09 : 0.05;
+      for(var shi = 0; shi < shaftMats.length; shi++) shaftMats[shi].opacity = shaftO;
       }catch(e){ loopErr = 'play:' + ((e && e.message) ? String(e.message).slice(0, 50) : String(e).slice(0, 50)); }
     }
     try{
