@@ -2527,10 +2527,13 @@ window.initStudio = function(){
      shadow cost that was already making frames take seconds.
      Dec 1: back to 1.5x — Luther asked for a sharper render, and
      the adaptive step-down in the loop still drops the ratio on
-     its own if a weak GPU cannot hold it. */
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.__studioSoftGL ? 1 : 1.5));
+     its own if a weak GPU cannot hold it.
+     Dec 29: up to 2x — Luther picked 'keep the 3D, just sharpen
+     it up' (the Moto screensaver video looks so crisp); the
+     adaptive step-down below still protects weak GPUs. */
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.__studioSoftGL ? 1 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.76;
+  renderer.toneMappingExposure = 0.92;  /* Dec 29 sharpen: 0.76 -> 0.92 — lifts the room so the colors pop like the Moto screensaver video */
   renderer.setClearColor(0x04060c, 1);
   /* lite mode (phones) skips shadow maps and the PMREM environment
      bake below — both are heavy scene-setup costs on a phone GPU,
@@ -2545,7 +2548,7 @@ window.initStudio = function(){
     try{
       var pmrem = new THREE.PMREMGenerator(renderer);
       scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
-      if('environmentIntensity' in scene) scene.environmentIntensity = 0.09;
+      if('environmentIntensity' in scene) scene.environmentIntensity = 0.14;  /* Dec 29 sharpen: 0.09 -> 0.14 */
       pmrem.dispose();
     }catch(e){}
   }
@@ -2568,8 +2571,8 @@ window.initStudio = function(){
      the things that DO light up — the Maschine pads, the
      screens and the wall panels' colored EQ glow — pop
      against the dark. */
-  scene.add(new THREE.AmbientLight(0x232c44, 0.27));
-  var key = new THREE.DirectionalLight(0xcfd8ff, 0.65);  /* reads-3d: 0.44 -> 0.65 — stronger key so the figure has a lit side and a shadow side */
+  scene.add(new THREE.AmbientLight(0x232c44, 0.32));  /* Dec 29 sharpen: 0.27 -> 0.32 */
+  var key = new THREE.DirectionalLight(0xcfd8ff, 0.72);  /* Dec 29 sharpen: 0.65 -> 0.72 */  /* reads-3d: 0.44 -> 0.65 — stronger key so the figure has a lit side and a shadow side */
   key.position.set(1.2, 3.4, 3.6); scene.add(key);
   key.castShadow = true;
   key.shadow.mapSize.set(1024, 1024);
@@ -2589,10 +2592,10 @@ window.initStudio = function(){
      washes are uniform, which is what a wash should be — and the
      key light alone carries the shadows (figure, desk, gear onto
      the contact catchers). */
-  var pPurple = new THREE.PointLight(0x8b3dff, 5.6, 9, 1.9); pPurple.position.set(-2.7, 2.2, 2.1); scene.add(pPurple); pPurple.castShadow = false; pPurple.shadow.mapSize.set(512, 512); pPurple.shadow.radius = 4; pPurple.shadow.bias = -0.002;
-  var pBlue = new THREE.PointLight(0x2a5cff, 4.4, 9, 1.9); pBlue.position.set(2.7, 2.0, 2.0); scene.add(pBlue); pBlue.castShadow = false; pBlue.shadow.mapSize.set(512, 512); pBlue.shadow.radius = 4; pBlue.shadow.bias = -0.002;
-  var pCyan = new THREE.PointLight(0x37c8ff, 2.1, 7, 1.9); pCyan.position.set(0, 2.45, 0.3); scene.add(pCyan); pCyan.castShadow = false; pCyan.shadow.mapSize.set(512, 512); pCyan.shadow.radius = 4; pCyan.shadow.bias = -0.002;
-  var pGreen = new THREE.PointLight(0x14e65e, 0.8, 4.5, 1.9);  /* reads-3d: 1.4 -> 0.8 — the wash made the figure one green block */ pGreen.position.set(0, 0.3, 1.7); scene.add(pGreen); pGreen.castShadow = false; pGreen.shadow.mapSize.set(512, 512); pGreen.shadow.radius = 4; pGreen.shadow.bias = -0.002;
+  var pPurple = new THREE.PointLight(0x8b3dff, 6.4, 9, 1.9);  /* Dec 29 sharpen: 5.6 -> 6.4 */ pPurple.position.set(-2.7, 2.2, 2.1); scene.add(pPurple); pPurple.castShadow = false; pPurple.shadow.mapSize.set(512, 512); pPurple.shadow.radius = 4; pPurple.shadow.bias = -0.002;
+  var pBlue = new THREE.PointLight(0x2a5cff, 5.0, 9, 1.9);  /* Dec 29 sharpen: 4.4 -> 5.0 */ pBlue.position.set(2.7, 2.0, 2.0); scene.add(pBlue); pBlue.castShadow = false; pBlue.shadow.mapSize.set(512, 512); pBlue.shadow.radius = 4; pBlue.shadow.bias = -0.002;
+  var pCyan = new THREE.PointLight(0x37c8ff, 2.6, 7, 1.9);  /* Dec 29 sharpen: 2.1 -> 2.6 */ pCyan.position.set(0, 2.45, 0.3); scene.add(pCyan); pCyan.castShadow = false; pCyan.shadow.mapSize.set(512, 512); pCyan.shadow.radius = 4; pCyan.shadow.bias = -0.002;
+  var pGreen = new THREE.PointLight(0x14e65e, 1.1, 4.5, 1.9);  /* Dec 29 sharpen: 0.8 -> 1.1 (was 1.4 once — washed the figure; 1.1 is the middle) */  /* reads-3d: 1.4 -> 0.8 — the wash made the figure one green block */ pGreen.position.set(0, 0.3, 1.7); scene.add(pGreen); pGreen.castShadow = false; pGreen.shadow.mapSize.set(512, 512); pGreen.shadow.radius = 4; pGreen.shadow.bias = -0.002;
   /* soft ceiling fill — light only, no fixture: the ring light
      that used to hang here is gone for good */
   var pCeil = new THREE.PointLight(0xafc4ff, 1.5, 6, 1.9); pCeil.position.set(0, 2.4, 1.6); scene.add(pCeil); pCeil.castShadow = false; pCeil.shadow.mapSize.set(512, 512); pCeil.shadow.radius = 4; pCeil.shadow.bias = -0.002;
@@ -2759,7 +2762,7 @@ window.initStudio = function(){
          Push every texture to the GPU max (capped at 8) so the
          detail holds at the angles the room is actually viewed. */
       var maxAniso = 8;
-      try{ maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
+      try{ maxAniso = Math.min(16, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
       var mats = Array.isArray(o.material) ? o.material : [o.material];
       for(var ami = 0; ami < mats.length; ami++){
         var mm = mats[ami]; if(!mm) continue;
@@ -3293,7 +3296,7 @@ window.initStudio = function(){
          first and proven wrong by the L/R diagnostic — it is NOT
          used. */
       tex.flipY = false;
-      try{ tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
+      try{ tex.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); }catch(e){}
       try{ tex.wrapS = THREE.ClampToEdgeWrapping; tex.wrapT = THREE.ClampToEdgeWrapping; }catch(e){}
       var img = tex.image;
       if(img && img.width && img.height && mesh.geometry){
